@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Market Efficiency Lab — Chapter 7</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1c1b19; --ink-soft:#6b6861;
+  --line:#e4e1d8; --accent:#2f6f4f; --accent-soft:#e3efe6;
+  --warn:#b4472a; --warn-soft:#f7e6df; --gold:#b8860b; --gold-soft:#fbf1dc;
+  --blue:#2b5f8a; --blue-soft:#e4edf5;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 60px;}
+.topbar{margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:14px;}
+.topbar h1{font-size:22px;margin:0 0 4px;font-weight:700;}
+.topbar p{margin:0;color:var(--ink-soft);font-size:14px;}
+.goalbox{background:var(--gold-soft);border:1px solid #e8d49c;border-radius:12px;padding:18px 20px;margin-bottom:20px;}
+.goalbox h2{margin:0 0 6px;font-size:15px;color:var(--gold);}
+.goalbox p{margin:0;font-size:14px;line-height:1.55;color:#5a4a1e;}
+.mainpanel{display:grid;grid-template-columns:260px 1fr;gap:20px;}
+@media(max-width:700px){.mainpanel{grid-template-columns:1fr;}}
+.controlcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;}
+.controlcard label{font-size:13px;font-weight:700;display:block;margin-bottom:6px;}
+.pricebig{font-size:34px;font-weight:700;color:var(--accent);margin:4px 0 10px;}
+input[type=range]{width:100%;}
+.statusline{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.5;font-weight:600;}
+.statusline.eff{background:var(--accent-soft);color:#1d4a35;}
+.statusline.ceiling{background:var(--warn-soft);color:#7a2e18;}
+.statusline.floor{background:var(--blue-soft);color:#1c3e58;}
+.stats{margin-top:14px;font-size:12.5px;line-height:1.9;}
+.stats b{float:right;}
+.graphcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;}
+.graphsvg{width:100%;height:auto;background:#fbfaf7;border-radius:8px;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin-top:8px;}
+.legend span{display:inline-flex;align-items:center;gap:5px;}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-line;background:#fbf9f4;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:12px;color:#3c3a35;line-height:1.6;}
+.graphnote{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;line-height:1.55;}
+.graphnote b{color:var(--ink);}
+.curvenote{background:var(--gold-soft);border:1.5px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#5a4a1e;margin-bottom:14px;line-height:1.55;}
+.curvenote b{color:var(--gold);}
+.splitnote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:12.5px;line-height:1.55;color:var(--ink-soft);}
+.splitnote b{color:var(--ink);}
+.splitdiagrams{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;}
+.splitcol{flex:1;min-width:150px;text-align:center;}
+.splitsvg{width:100%;height:auto;background:#fbfaf7;border-radius:6px;}
+.splitcap{font-size:10.5px;color:var(--ink-soft);margin-top:4px;}
+.arealabel{font-size:6.5px;font-weight:700;pointer-events:none;}
+.insight{background:var(--accent-soft);border-radius:12px;padding:16px 18px;margin-top:20px;font-size:14px;line-height:1.6;color:#1d4a35;}
+.insight b{color:var(--accent);}
+.charwrap{display:flex;gap:14px;align-items:flex-start;}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 46px;}
+.bubble{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;border-top-left-radius:4px;padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--ink);flex:1;}
+.bubble .name{display:block;font-size:10.5px;font-weight:700;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+.bubble p{margin:0 0 8px;}
+.bubble p:last-child{margin-bottom:0;}
+.bubble b{color:var(--accent);}
+.bubble i{color:var(--ink-soft);}
+
+.storyboard{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px;background:#fff;}
+.stage{position:relative;height:210px;background:linear-gradient(180deg,#eef5f0 0%,#eef5f0 68%,#dfe8e0 68%,#dfe8e0 100%);overflow:hidden;}
+.stage .floorline{position:absolute;left:0;right:0;top:68%;height:1px;background:#c9d3cb;}
+.charbox{position:absolute;bottom:18px;width:150px;text-align:center;transition:transform .5s ease,opacity .5s ease;}
+.buyerbox{left:4%;}
+.sellerbox{right:4%;}
+.charbox.away{transform:translateX(-18px) rotate(-3deg);opacity:.75;}
+.sellerbox.away{transform:translateX(18px) rotate(3deg);opacity:.75;}
+.face{width:68px;height:68px;border-radius:50%;margin:0 auto;position:relative;box-shadow:inset 0 -6px 10px rgba(0,0,0,.06);transition:background .4s ease;}
+.buyerbox .face{background:#cfe8d9;border:2.5px solid var(--accent);}
+.sellerbox .face{background:#cfe0ec;border:2.5px solid var(--blue);}
+.face .eyes{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:16px;}
+.face .eyes span{width:6px;height:6px;border-radius:50%;background:#2a2a2a;display:block;}
+.face .brows{position:absolute;top:18px;left:0;right:0;display:flex;justify-content:center;gap:12px;}
+.face .brows span{width:12px;height:3px;border-radius:2px;background:#2a2a2a;display:block;transition:transform .3s ease;}
+.face.sad .brows span:first-child{transform:rotate(18deg) translate(1px,-1px);}
+.face.sad .brows span:last-child{transform:rotate(-18deg) translate(-1px,-1px);}
+.face .mouth{position:absolute;left:50%;top:40px;width:22px;height:11px;transform:translateX(-50%);border:3px solid #2a2a2a;border-top:none;border-radius:0 0 20px 20px;background:transparent;transition:all .3s ease;}
+.face.sad .mouth{border:3px solid #2a2a2a;border-bottom:none;border-top:3px solid #2a2a2a;border-radius:20px 20px 0 0;top:46px;height:9px;}
+.face.neutral .mouth{height:3px;border:none;background:#2a2a2a;border-radius:2px;top:43px;}
+.face.surprised .mouth{width:14px;height:14px;border-radius:50%;border:3px solid #2a2a2a;top:38px;}
+.namelabel{margin-top:8px;font-size:11px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.3px;}
+.speech{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:10px;border-bottom-left-radius:3px;padding:6px 10px;font-size:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.06);opacity:0;transition:opacity .3s ease;pointer-events:none;}
+.speech.show{opacity:1;}
+.proptag{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#fff;border:1.5px dashed var(--line);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .3s ease;white-space:nowrap;}
+.proptag.show{opacity:1;}
+.stampgov{position:absolute;top:8px;left:50%;transform:translateX(-50%) rotate(-6deg);border:2.5px solid var(--warn);color:var(--warn);font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px;opacity:0;transition:opacity .3s ease;letter-spacing:.5px;}
+.stampgov.show{opacity:1;}
+.valuebadge{position:absolute;left:50%;top:30%;transform:translate(-50%,0) scale(.6);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;opacity:0;transition:all .45s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;}
+.valuebadge.cs{background:var(--accent-soft);color:#1d4a35;border:1.5px solid var(--accent);}
+.valuebadge.ps{background:#dde9f3;color:#1d3a52;border:1.5px solid var(--blue);}
+.valuebadge.ts{background:#faf1cf;color:#6b4e05;border:1.5px solid var(--gold);}
+.valuebadge.dwl{background:repeating-linear-gradient(135deg,#f8e2d8,#f8e2d8 5px,#f3d2c2 5px,#f3d2c2 10px);color:#7a3418;border:1.5px solid var(--warn);}
+.valuebadge.gap{background:#fdeedd;color:#7a4a05;border:1.5px solid var(--warn);}
+.valuebadge.pop{opacity:1;transform:translate(-50%,-8px) scale(1);}
+.valuebadge.poof{opacity:0;transform:translate(-50%,-32px) scale(1.3);}
+.caption{padding:10px 16px;font-size:13px;line-height:1.55;color:#1d4a35;background:var(--accent-soft);min-height:20px;}
+.scenectrl{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-top:1px solid var(--line);}
+.scenectrl button{font:inherit;font-size:12px;font-weight:700;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer;}
+.scenectrl button:disabled{opacity:.35;cursor:default;}
+.dots{display:flex;gap:6px;}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .25s ease;}
+.dots span.on{background:var(--accent);}
+.mediatabs{display:flex;gap:8px;margin-bottom:10px;}
+.mediatab{font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:7px 14px;cursor:pointer;}
+.mediatab.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+.mediapanel{display:none;}
+.mediapanel.show{display:block;}
+.debriefbtn{display:block;margin:20px auto 0;background:var(--ink);color:#fff;border:none;padding:11px 26px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;}
+.panel{display:none;}
+.panel.show{display:block;}
+.finalwrap{text-align:center;padding:10px 0;}
+.finalwrap h2{font-size:19px;margin:0 0 8px;}
+.finalwrap ul{text-align:left;max-width:600px;margin:18px auto;padding-left:20px;line-height:1.7;font-size:14px;}
+.restart{margin-top:10px;background:var(--ink);color:#fff;border:none;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <h1>Market efficiency lab</h1>
+    <p>Chapter 7 &middot; consumers, producers, and the efficiency of markets</p>
+  </div>
+
+  <div id="round1" class="panel show">
+    <div class="goalbox">
+      <h2>Your goal</h2>
+      <p>This market has a demand curve (what buyers are willing to pay for each extra unit) and a supply curve (what it costs sellers to produce each extra unit). Drag the price slider and watch <b>consumer surplus</b>, <b>producer surplus</b>, and <b>deadweight loss</b> change on the graph. Find the one price that makes total surplus &mdash; the total gain to society &mdash; as large as possible.</p>
+    </div>
+
+    <div class="mediatabs">
+      <button class="mediatab active" id="tabVideo" onclick="switchMedia('video')">&#127909; Watch the video</button>
+      <button class="mediatab" id="tabBoard" onclick="switchMedia('board')">&#127916; Interactive storyboard</button>
+    </div>
+
+    <div class="mediapanel show" id="videoPanel">
+      <video controls playsinline style="width:100%;border-radius:12px 12px 0 0;display:block;background:#000;">
+        <source src="media/cosmetics_dialogue.mp4?v=3" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="caption" style="border-radius:0 0 12px 12px;">Amal (buyer) and Noor (shop assistant) act out consumer surplus, producer surplus, total surplus, and deadweight loss over a $50 makeup palette &mdash; continue into excess supply (price forced to $90) and excess demand (price forced to $20) &mdash; then close by splitting CS/PS gains into existing vs. new traders, and asking whether consumer surplus is always a fair measure of wellbeing. (~2 min 46 sec)</div>
+    </div>
+
+    <div class="mediapanel" id="boardPanel">
+    <div class="storyboard">
+      <div class="stage">
+        <div class="floorline"></div>
+        <div class="stampgov" id="stampgov"></div>
+        <div class="charbox buyerbox" id="buyerbox">
+          <div class="speech" id="buyerSpeech"></div>
+          <div class="proptag" id="buyerTag"></div>
+          <div class="face neutral" id="buyerFace">
+            <div class="brows"><span></span><span></span></div>
+            <div class="eyes"><span></span><span></span></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="namelabel">Mia &middot; buyer</div>
+        </div>
+        <div class="charbox sellerbox" id="sellerbox">
+          <div class="speech" id="sellerSpeech"></div>
+          <div class="proptag" id="sellerTag"></div>
+          <div class="face neutral" id="sellerFace">
+            <div class="brows"><span></span><span></span></div>
+            <div class="eyes"><span></span><span></span></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="namelabel">Deo &middot; seller</div>
+        </div>
+        <div class="valuebadge" id="valueBadge"></div>
+      </div>
+      <div class="caption" id="sceneCaption"></div>
+      <div class="scenectrl">
+        <button id="prevBtn" onclick="prevScene()">&larr; Back</button>
+        <div class="dots" id="sceneDots"></div>
+        <button id="nextBtn" onclick="nextScene()">Next &rarr;</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="mainpanel">
+      <div class="controlcard">
+        <label for="priceSlider">Market price (P)</label>
+        <div class="pricebig">$<span id="priceVal">50</span></div>
+        <input type="range" id="priceSlider" min="0" max="100" step="1" value="50" oninput="update()">
+        <div class="statusline eff" id="statusline"></div>
+        <div class="stats">
+          <div>Quantity demanded <b id="sQd">50</b></div>
+          <div>Quantity supplied <b id="sQs">50</b></div>
+          <div>Quantity traded <b id="sQt">50</b></div>
+          <div>Consumer surplus <b id="sCS">$1250</b></div>
+          <div>Producer surplus <b id="sPS">$1250</b></div>
+          <div>Total surplus <b id="sTS">$2500</b></div>
+          <div>Deadweight loss <b id="sDWL">$0</b></div>
+        </div>
+      </div>
+
+      <div class="graphcard">
+        <div class="curvenote"><b>Common mix-up:</b> dragging the slider does <b>not</b> move or shift the demand curve or the supply curve &mdash; both curves are fixed and never change in this exercise. All that changes is <b>where on those two fixed curves you are standing</b>, because you're picking a different price. The dashed horizontal line (price) and dashed vertical line (quantity traded) simply move to a new point <i>on</i> the same two curves. That's why this is called a <b>movement along the curve</b> (a change in <i>quantity</i> demanded/supplied), not a <b>shift of the curve</b> (which needs something else to change, like buyers' incomes or input costs &mdash; not the price itself). <b>Watch the two small dots</b> on the price line: the <span style="color:var(--accent);font-weight:700;">green dot</span> sits on the fixed demand curve at Qd, the <span style="color:var(--blue);font-weight:700;">blue dot</span> sits on the fixed supply curve at Qs. Away from $50 they sit apart (quantity demanded &ne; quantity supplied); slide back to $50 and they slide along their own curves until they land on exactly the same point &mdash; the equilibrium. Neither curve ever moved to make that happen.</div>
+        <div class="graphnote"><b>How to read this graph:</b> the downward line is <b>demand</b> (buyers' willingness to pay); the upward line is <b>supply</b> (sellers' cost). The dashed horizontal line is your chosen price. <span style="color:var(--accent);font-weight:700;">Green</span> is consumer surplus (value to buyers above what they paid), <span style="color:var(--blue);font-weight:700;">blue</span> is producer surplus (revenue above cost), and <span style="color:var(--warn);font-weight:700;">hatched orange</span> is deadweight loss &mdash; value that's lost because some mutually beneficial trades never happen. The number written inside each shaded region is that area's dollar value, calculated live from your chosen price.</div>
+        <svg viewBox="0 0 220 170" class="graphsvg" id="mainSvg">
+          <defs>
+            <pattern id="hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <polygon id="csArea" fill="var(--accent-soft)" stroke="none"/>
+          <polygon id="psArea" fill="var(--blue-soft)" stroke="none"/>
+          <polygon id="dwlArea" fill="url(#hatch)" opacity="0.55"/>
+          <text id="csLabel" class="arealabel" fill="#1d4a35" text-anchor="middle"></text>
+          <text id="psLabel" class="arealabel" fill="#1d3a52" text-anchor="middle"></text>
+          <text id="dwlLabel" class="arealabel" fill="#7a3418" text-anchor="middle"></text>
+          <line x1="24" y1="146" x2="190" y2="146" stroke="var(--ink-soft)" stroke-width="1"/>
+          <line x1="24" y1="146" x2="24" y2="8" stroke="var(--ink-soft)" stroke-width="1"/>
+          <g font-size="6" fill="var(--ink-soft)" text-anchor="middle">
+            <line x1="24" y1="146" x2="24" y2="149" stroke="var(--ink-soft)"/><text x="24" y="155">0</text>
+            <line x1="57.2" y1="146" x2="57.2" y2="149" stroke="var(--ink-soft)"/><text x="57.2" y="155">20</text>
+            <line x1="90.4" y1="146" x2="90.4" y2="149" stroke="var(--ink-soft)"/><text x="90.4" y="155">40</text>
+            <line x1="123.6" y1="146" x2="123.6" y2="149" stroke="var(--ink-soft)"/><text x="123.6" y="155">60</text>
+            <line x1="156.8" y1="146" x2="156.8" y2="149" stroke="var(--ink-soft)"/><text x="156.8" y="155">80</text>
+            <line x1="190" y1="146" x2="190" y2="149" stroke="var(--ink-soft)"/><text x="190" y="155">100</text>
+          </g>
+          <g font-size="6" fill="var(--ink-soft)" text-anchor="end">
+            <line x1="21" y1="146" x2="24" y2="146" stroke="var(--ink-soft)"/><text x="19" y="148">0</text>
+            <line x1="21" y1="118.4" x2="24" y2="118.4" stroke="var(--ink-soft)"/><text x="19" y="120.4">20</text>
+            <line x1="21" y1="90.8" x2="24" y2="90.8" stroke="var(--ink-soft)"/><text x="19" y="92.8">40</text>
+            <line x1="21" y1="63.2" x2="24" y2="63.2" stroke="var(--ink-soft)"/><text x="19" y="65.2">60</text>
+            <line x1="21" y1="35.6" x2="24" y2="35.6" stroke="var(--ink-soft)"/><text x="19" y="37.6">80</text>
+            <line x1="21" y1="8" x2="24" y2="8" stroke="var(--ink-soft)"/><text x="19" y="10">100</text>
+          </g>
+          <line id="demandLine" stroke="var(--accent)" stroke-width="2.2" fill="none"/>
+          <line id="supplyLine" stroke="var(--blue)" stroke-width="2.2" fill="none"/>
+          <line id="priceLine" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="3,3"/>
+          <line id="qtyLine" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <circle id="eqDot" r="2.6" fill="var(--ink)"/>
+          <circle id="qdDot" r="2.2" fill="var(--accent)" stroke="#fff" stroke-width="0.6"/>
+          <circle id="qsDot" r="2.2" fill="var(--blue)" stroke="#fff" stroke-width="0.6"/>
+          <text id="qdDotLabel" font-size="6" fill="var(--accent)" font-weight="700" text-anchor="middle"></text>
+          <text id="qsDotLabel" font-size="6" fill="var(--blue)" font-weight="700" text-anchor="middle"></text>
+          <line id="gapLine" stroke="var(--warn)" stroke-width="1.4"/>
+          <text id="gapLabel" font-size="6" fill="var(--warn)" font-weight="700" text-anchor="middle"></text>
+          <text x="107" y="160" font-size="7.5" fill="var(--ink-soft)" text-anchor="middle">Quantity &rarr;</text>
+          <text x="10" y="80" font-size="7.5" fill="var(--ink-soft)" text-anchor="middle" transform="rotate(-90 10 80)">Price &rarr;</text>
+          <text id="demLabel" x="32" y="22" font-size="8" fill="var(--accent)" font-weight="700">Demand</text>
+          <text id="supLabel" x="157" y="18" font-size="8" fill="var(--blue)" font-weight="700">Supply</text>
+        </svg>
+        <div class="legend">
+          <span><i style="background:var(--accent-soft);border:1px solid var(--accent);"></i>Consumer surplus</span>
+          <span><i style="background:var(--blue-soft);border:1px solid var(--blue);"></i>Producer surplus</span>
+          <span><i style="background:repeating-linear-gradient(45deg,var(--warn),var(--warn) 2px,transparent 2px,transparent 4px);opacity:.7;"></i>Deadweight loss</span>
+        </div>
+        <div class="formula" id="formulaBox"></div>
+
+        <div class="splitnote">
+          <b>Why does a price change move surplus by so much?</b> The gain in consumer surplus when price falls splits into two pieces: buyers who were already in the market now pay less for the same units (a rectangle), and new buyers join at the lower price (a triangle). The same two-part logic explains producer surplus when price rises — just with sellers instead of buyers.
+          <div class="splitdiagrams">
+            <div class="splitcol">
+              <svg viewBox="0 0 140 110" class="splitsvg">
+                <line x1="10" y1="0" x2="130" y2="100" stroke="var(--accent)" stroke-width="1.8"/>
+                <polygon points="10,30 46,30 46,60 10,60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="0.5"/>
+                <polygon points="46,30 46,60 82,60" fill="#bfe3cf" stroke="var(--accent)" stroke-width="0.5"/>
+                <line x1="10" y1="30" x2="46" y2="30" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <line x1="10" y1="60" x2="82" y2="60" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <line x1="46" y1="0" x2="46" y2="100" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <text x="28" y="48" font-size="6" fill="#1d4a35" text-anchor="middle">existing buyers</text>
+                <text x="28" y="54" font-size="6" fill="#1d4a35" text-anchor="middle">pay less</text>
+                <text x="63" y="50" font-size="6" fill="#1d4a35" text-anchor="middle">new buyers</text>
+                <text x="63" y="56" font-size="6" fill="#1d4a35" text-anchor="middle">join in</text>
+                <text x="70" y="108" font-size="6" fill="var(--ink-soft)" text-anchor="middle">Quantity →</text>
+              </svg>
+              <div class="splitcap">Consumer surplus: price falls from $70 to $40</div>
+            </div>
+            <div class="splitcol">
+              <svg viewBox="0 0 140 110" class="splitsvg">
+                <line x1="10" y1="100" x2="130" y2="0" stroke="var(--blue)" stroke-width="1.8"/>
+                <polygon points="10,70 46,70 46,40 10,40" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="0.5"/>
+                <polygon points="46,70 46,40 82,40" fill="#bcd6ea" stroke="var(--blue)" stroke-width="0.5"/>
+                <line x1="10" y1="70" x2="46" y2="70" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <line x1="10" y1="40" x2="82" y2="40" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <line x1="46" y1="0" x2="46" y2="100" stroke="var(--ink-soft)" stroke-width="0.6" stroke-dasharray="2,2"/>
+                <text x="28" y="58" font-size="6" fill="#1d3a52" text-anchor="middle">existing sellers</text>
+                <text x="28" y="64" font-size="6" fill="#1d3a52" text-anchor="middle">earn more</text>
+                <text x="63" y="50" font-size="6" fill="#1d3a52" text-anchor="middle">new sellers</text>
+                <text x="63" y="56" font-size="6" fill="#1d3a52" text-anchor="middle">join in</text>
+                <text x="70" y="108" font-size="6" fill="var(--ink-soft)" text-anchor="middle">Quantity →</text>
+              </svg>
+              <div class="splitcap">Producer surplus: price rises from $30 to $60</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charwrap" id="charWrap" style="display:none;margin-top:20px;">
+      <div class="avatar">&#129418;</div>
+      <div class="bubble" id="insightBox"></div>
+    </div>
+    <button class="debriefbtn" id="debriefBtn" style="display:none;" onclick="goTo(2)">See the chapter summary &rarr;</button>
+  </div>
+
+  <div id="round2" class="panel">
+    <div class="finalwrap">
+      <h2>Chapter 7 debrief: markets and efficiency</h2>
+      <ul>
+        <li><b>Consumer surplus</b> = value to buyers (willingness to pay) &minus; amount paid, summed over all buyers who trade. It is the area below the demand curve and above the price.</li>
+        <li><b>Is consumer surplus always a fair measure of wellbeing?</b> Only if we trust that buyers themselves are the best judges of the benefit they get — that is, that they're reasonably informed and acting in their own interest. That's a safe assumption for most everyday goods. It breaks down for something like an addictive substance: a person might be willing to pay a very high price for it, but few would say that willingness to pay reflects a genuine gain in their wellbeing. So consumer surplus measures buyers' <i>own perceived</i> benefit — a good proxy for welfare in most markets, but not an unconditional one.</li>
+        <li><b>Producer surplus</b> = amount received by sellers &minus; their cost of production, summed over all sellers who trade. It is the area below the price and above the supply curve.</li>
+        <li><b>Total surplus</b> = consumer + producer surplus = value to buyers &minus; cost to sellers. An allocation that maximizes total surplus is called <b>efficient</b>.</li>
+        <li><b>Three insights about free markets</b> (the "benevolent social planner" argument): (1) they allocate the supply of a good to the buyers who value it most; (2) they allocate the demand for a good to the sellers who can produce it at the lowest cost; (3) they produce the quantity that maximizes total surplus &mdash; below equilibrium, the next buyer values the good more than it costs the next seller to make, so expanding quantity raises surplus; above equilibrium, the reverse is true.</li>
+        <li><b>Efficiency is not the same as equity.</b> Efficiency asks whether total surplus ("the size of the pie") is as large as possible; equity asks how that surplus is shared out between buyers and sellers ("how the pie is sliced"). The equilibrium is efficient, but a policymaker may still care about who gets how much.</li>
+        <li><b>Market failure:</b> this efficiency result rests on two assumptions &mdash; markets are perfectly competitive (no buyer or seller has market power) and there are no externalities (no side effects on people outside the market, like pollution). When either assumption breaks down, the equilibrium is no longer guaranteed to maximize total surplus. You'll meet both of these again: market power in Chapter 15 (monopoly), externalities in Chapter 10.</li>
+      </ul>
+      <button class="restart" onclick="location.reload()">Play again</button>
+    </div>
+  </div>
+
+</div>
+<script>
+const DEMAND_INT = 100; // Qd = 100 - P
+const SUPPLY_SLOPE = 1; // Qs = P
+const EQ_P = 50, EQ_Q = 50, MAX_TS = 2500;
+
+function toX(q){ return 24 + q*1.66; }
+function toY(p){ return 146 - p*1.38; }
+
+const SCENES = [
+  {
+    buyer:'neutral', seller:'neutral', buyerSpeech:'', sellerSpeech:'',
+    buyerTag:'', sellerTag:'', stamp:false, badge:null, away:false,
+    caption:'Meet Mia, who wants a pair of wireless earbuds, and Deo, who runs the factory that makes them. Watch what happens when they trade.'
+  },
+  {
+    buyer:'happy', seller:'neutral', buyerSpeech:'I\u2019d have paid up to $80\u2026 but it\u2019s only $50!', sellerSpeech:'',
+    buyerTag:'Price: $50', sellerTag:'', stamp:false, badge:{cls:'cs', text:'+$30 kept \u2014 Mia\u2019s consumer surplus'}, away:false,
+    caption:'Consumer surplus = what a buyer is willing to pay, minus what they actually pay. Mia valued the earbuds at $80 and only paid $50.'
+  },
+  {
+    buyer:'happy', seller:'happy', buyerSpeech:'', sellerSpeech:'It only cost me $20 to make\u2014and I got $50!',
+    buyerTag:'', sellerTag:'Cost: $20', stamp:false, badge:{cls:'ps', text:'+$30 kept \u2014 Deo\u2019s producer surplus'}, away:false,
+    caption:'Producer surplus = what a seller receives, minus their cost. It cost Deo $20 to make the pair, and he received $50.'
+  },
+  {
+    buyer:'happy', seller:'happy', buyerSpeech:'Great deal!', sellerSpeech:'Happy customer!',
+    buyerTag:'', sellerTag:'', stamp:false, badge:{cls:'ts', text:'$60 total value created'}, away:false,
+    caption:'Total surplus = consumer surplus + producer surplus. $30 + $30 = $60 of real value, created purely because the trade happened \u2014 out of nothing.'
+  },
+  {
+    buyer:'sad', seller:'sad', buyerSpeech:'Not for $90!', sellerSpeech:'\u2026no sale.',
+    buyerTag:'', sellerTag:'', stamp:true, stampText:'PRICE FORCED UP TO $90', badge:{cls:'dwl', text:'\u2212$60 \u2014 this value never existed'}, away:true,
+    caption:'Deadweight loss: when a rule forces the price away from the deal both sides wanted, the trade \u2014 and the $60 of value it would have created \u2014 simply never happens. It isn\u2019t given to anyone. It evaporates.'
+  },
+  {
+    buyer:'neutral', seller:'sad', buyerSpeech:'I only want to buy one pair at $90.', sellerSpeech:'But the factory made 90, expecting to sell them all!',
+    buyerTag:'Buyers want: 10', sellerTag:'Sellers offer: 90', stamp:true, stampText:'PRICE FORCED UP TO $90', badge:{cls:'gap', text:'excess supply \u2014 80 pairs unsold'}, away:false,
+    caption:'Excess supply (a surplus): push the price above equilibrium and sellers want to sell more (90) than buyers want to buy (10). The unsold 80 pairs pile up on shelves \u2014 that gap is called excess supply.'
+  },
+  {
+    buyer:'happy', seller:'neutral', buyerSpeech:'At just $20, I want one \u2014 and so do loads of other buyers!', sellerSpeech:'But at that price, it\u2019s barely worth making more than a few.',
+    buyerTag:'Buyers want: 80', sellerTag:'Sellers offer: 20', stamp:true, stampText:'PRICE FORCED DOWN TO $20', badge:{cls:'gap', text:'excess demand \u2014 60 buyers miss out'}, away:false,
+    caption:'Excess demand (a shortage): push the price below equilibrium and buyers want more (80) than sellers are willing to supply (20). The missing 60 pairs mean many buyers go home empty-handed \u2014 that gap is called excess demand.'
+  }
+];
+let sceneIdx = 0;
+
+function renderScene(){
+  const s = SCENES[sceneIdx];
+  const bf = document.getElementById('buyerFace'), sf = document.getElementById('sellerFace');
+  bf.className = 'face ' + s.buyer;
+  sf.className = 'face ' + s.seller;
+  document.getElementById('buyerbox').classList.toggle('away', s.away);
+  document.getElementById('sellerbox').classList.toggle('away', s.away);
+  const bs = document.getElementById('buyerSpeech'), ss = document.getElementById('sellerSpeech');
+  bs.textContent = s.buyerSpeech; bs.classList.toggle('show', !!s.buyerSpeech);
+  ss.textContent = s.sellerSpeech; ss.classList.toggle('show', !!s.sellerSpeech);
+  const bt = document.getElementById('buyerTag'), st = document.getElementById('sellerTag');
+  bt.textContent = s.buyerTag; bt.classList.toggle('show', !!s.buyerTag);
+  st.textContent = s.sellerTag; st.classList.toggle('show', !!s.sellerTag);
+  const stampEl = document.getElementById('stampgov');
+  stampEl.classList.toggle('show', !!s.stamp);
+  stampEl.textContent = s.stampText || '';
+  const vb = document.getElementById('valueBadge');
+  if(s.badge){
+    vb.className = 'valuebadge ' + s.badge.cls;
+    vb.textContent = s.badge.text;
+    requestAnimationFrame(function(){ vb.classList.add(s.stamp ? 'poof' : 'pop'); });
+  } else {
+    vb.className = 'valuebadge';
+    vb.textContent = '';
+  }
+  document.getElementById('sceneCaption').textContent = s.caption;
+  document.getElementById('prevBtn').disabled = sceneIdx === 0;
+  document.getElementById('nextBtn').textContent = sceneIdx === SCENES.length-1 ? 'Replay' : 'Next \u2192';
+  document.getElementById('sceneDots').innerHTML = SCENES.map(function(_,i){ return '<span class="' + (i===sceneIdx?'on':'') + '"></span>'; }).join('');
+}
+function nextScene(){ sceneIdx = (sceneIdx === SCENES.length-1) ? 0 : sceneIdx+1; renderScene(); }
+function prevScene(){ if(sceneIdx>0){ sceneIdx--; renderScene(); } }
+renderScene();
+
+function goTo(n){
+  document.getElementById('round1').classList.toggle('show', n===1);
+  document.getElementById('round2').classList.toggle('show', n===2);
+  window.scrollTo(0,0);
+}
+
+function switchMedia(which){
+  document.getElementById('videoPanel').classList.toggle('show', which==='video');
+  document.getElementById('boardPanel').classList.toggle('show', which==='board');
+  document.getElementById('tabVideo').classList.toggle('active', which==='video');
+  document.getElementById('tabBoard').classList.toggle('active', which==='board');
+  if(which==='board'){ document.getElementById('videoPanel').querySelector('video').pause(); }
+}
+
+function update(){
+  const P = parseInt(document.getElementById('priceSlider').value);
+  document.getElementById('priceVal').textContent = P;
+
+  const Qd = Math.max(0, DEMAND_INT - P);
+  const Qs = Math.max(0, P);
+  const Qt = Math.min(Qd, Qs);
+  const CS = Math.round((DEMAND_INT - P) * Qt - (Qt*Qt)/2);
+  const PS = Math.round(P * Qt - (Qt*Qt)/2);
+  const TS = CS + PS;
+  const DWL = Math.max(0, MAX_TS - TS);
+
+  document.getElementById('sQd').textContent = Qd;
+  document.getElementById('sQs').textContent = Qs;
+  document.getElementById('sQt').textContent = Qt;
+  document.getElementById('sCS').textContent = '$' + CS;
+  document.getElementById('sPS').textContent = '$' + PS;
+  document.getElementById('sTS').textContent = '$' + TS;
+  document.getElementById('sDWL').textContent = '$' + DWL;
+
+  const status = document.getElementById('statusline');
+  if(P === EQ_P){
+    status.className = 'statusline eff';
+    status.textContent = 'This is the equilibrium price: quantity demanded = quantity supplied = 50. The value to the marginal buyer now equals the cost to the marginal seller, so neither raising nor lowering quantity could raise total surplus — Insight 3: free markets produce the efficient quantity.';
+  } else if(Qt === Qs){
+    status.className = 'statusline ceiling';
+    status.textContent = `Quantity traded is held to ${Qt} by the limited quantity supplied. The next buyer in line values the good at about $${100-Qt}, and it would cost a seller only about $${Qt} to supply — since $${100-Qt} > $${Qt}, that trade would still benefit both sides, so this falls short of the efficient quantity of 50.`;
+  } else {
+    status.className = 'statusline floor';
+    status.textContent = `Quantity traded is held to ${Qt} by the limited quantity demanded. A seller would supply the next unit for about $${Qt}, and a buyer would value it at about $${100-Qt} — since $${100-Qt} > $${Qt}, that trade would still benefit both sides, so this falls short of the efficient quantity of 50.`;
+  }
+
+  // demand & supply lines (fixed, but drawn here once is fine to redo cheaply)
+  document.getElementById('demandLine').setAttribute('x1', toX(0));
+  document.getElementById('demandLine').setAttribute('y1', toY(100));
+  document.getElementById('demandLine').setAttribute('x2', toX(100));
+  document.getElementById('demandLine').setAttribute('y2', toY(0));
+  document.getElementById('supplyLine').setAttribute('x1', toX(0));
+  document.getElementById('supplyLine').setAttribute('y1', toY(0));
+  document.getElementById('supplyLine').setAttribute('x2', toX(100));
+  document.getElementById('supplyLine').setAttribute('y2', toY(100));
+  document.getElementById('eqDot').setAttribute('cx', toX(EQ_Q));
+  document.getElementById('eqDot').setAttribute('cy', toY(EQ_P));
+
+  document.getElementById('priceLine').setAttribute('x1', toX(0));
+  document.getElementById('priceLine').setAttribute('y1', toY(P));
+  document.getElementById('priceLine').setAttribute('x2', toX(100));
+  document.getElementById('priceLine').setAttribute('y2', toY(P));
+
+  document.getElementById('qtyLine').setAttribute('x1', toX(Qt));
+  document.getElementById('qtyLine').setAttribute('y1', 146);
+  document.getElementById('qtyLine').setAttribute('x2', toX(Qt));
+  document.getElementById('qtyLine').setAttribute('y2', toY(P));
+
+  // Qd point on the fixed demand curve, and Qs point on the fixed supply curve —
+  // both evaluated at the chosen price, to show this is a movement ALONG each curve.
+  document.getElementById('qdDot').setAttribute('cx', toX(Qd));
+  document.getElementById('qdDot').setAttribute('cy', toY(P));
+  document.getElementById('qsDot').setAttribute('cx', toX(Qs));
+  document.getElementById('qsDot').setAttribute('cy', toY(P));
+  const qdLbl = document.getElementById('qdDotLabel'), qsLbl = document.getElementById('qsDotLabel');
+  if(P === EQ_P){
+    qdLbl.textContent = '';
+    qsLbl.textContent = '';
+  } else {
+    qdLbl.setAttribute('x', toX(Qd));
+    qdLbl.setAttribute('y', toY(P) - 5);
+    qdLbl.textContent = 'Qd=' + Qd;
+    qsLbl.setAttribute('x', toX(Qs));
+    qsLbl.setAttribute('y', toY(P) + 9);
+    qsLbl.textContent = 'Qs=' + Qs;
+  }
+
+  // Gap between Qd and Qs at this price: the unsold / unmet units nobody traded
+  const gapLine = document.getElementById('gapLine'), gapLabel = document.getElementById('gapLabel');
+  if(P === EQ_P || Qd === Qs){
+    gapLine.setAttribute('x1',0); gapLine.setAttribute('x2',0); gapLine.setAttribute('y1',0); gapLine.setAttribute('y2',0);
+    gapLabel.textContent = '';
+  } else {
+    const yGap = toY(P) < 77 ? toY(P) + 7 : toY(P) - 7; // keep the bracket on whichever side has room
+    gapLine.setAttribute('x1', toX(Math.min(Qd,Qs)));
+    gapLine.setAttribute('x2', toX(Math.max(Qd,Qs)));
+    gapLine.setAttribute('y1', yGap);
+    gapLine.setAttribute('y2', yGap);
+    gapLabel.setAttribute('x', toX((Qd+Qs)/2));
+    gapLabel.setAttribute('y', yGap + (toY(P) < 77 ? 7 : -3));
+    const gap = Math.abs(Qd - Qs);
+    gapLabel.textContent = (Qs > Qd ? 'excess supply: ' : 'excess demand: ') + gap + ' units unsold';
+  }
+
+  // Consumer surplus polygon: (0,100) -> (Qt,100-Qt) -> (Qt,P) -> (0,P)
+  const csPts = [
+    [toX(0), toY(100)],
+    [toX(Qt), toY(100-Qt)],
+    [toX(Qt), toY(P)],
+    [toX(0), toY(P)]
+  ].map(pt=>pt.join(',')).join(' ');
+  document.getElementById('csArea').setAttribute('points', csPts);
+
+  // Producer surplus polygon: (0,P) -> (Qt,P) -> (Qt,Qt) -> (0,0)
+  const psPts = [
+    [toX(0), toY(P)],
+    [toX(Qt), toY(P)],
+    [toX(Qt), toY(Qt)],
+    [toX(0), toY(0)]
+  ].map(pt=>pt.join(',')).join(' ');
+  document.getElementById('psArea').setAttribute('points', psPts);
+
+  // Deadweight loss triangle: (Qt, 100-Qt) on demand -> (Qt, Qt) on supply -> (EQ_Q, EQ_P)
+  if(Qt < EQ_Q){
+    const dwlPts = [
+      [toX(Qt), toY(100-Qt)],
+      [toX(Qt), toY(Qt)],
+      [toX(EQ_Q), toY(EQ_P)]
+    ].map(pt=>pt.join(',')).join(' ');
+    document.getElementById('dwlArea').setAttribute('points', dwlPts);
+  } else {
+    document.getElementById('dwlArea').setAttribute('points', '');
+  }
+
+  // Live calculation labels written directly inside each shaded region
+  const csLabel = document.getElementById('csLabel');
+  if(Qt > 4){
+    csLabel.setAttribute('x', toX(Qt/2));
+    csLabel.setAttribute('y', toY((200 - Qt + 2*P)/4));
+    csLabel.textContent = `CS = (100\u2212${P})\u00d7${Qt}\u2212${Qt}\u00b2/2 = $${CS}`;
+  } else { csLabel.textContent=''; }
+
+  const psLabel = document.getElementById('psLabel');
+  if(Qt > 4){
+    psLabel.setAttribute('x', toX(Qt/2));
+    psLabel.setAttribute('y', toY((2*P + Qt)/4));
+    psLabel.textContent = `PS = ${P}\u00d7${Qt}\u2212${Qt}\u00b2/2 = $${PS}`;
+  } else { psLabel.textContent=''; }
+
+  const dwlLabel = document.getElementById('dwlLabel');
+  if(Qt < EQ_Q - 4){
+    dwlLabel.setAttribute('x', toX((2*Qt + EQ_Q)/3));
+    dwlLabel.setAttribute('y', toY(50) - 3);
+    dwlLabel.textContent = `DWL = ${MAX_TS}\u2212${TS} = $${DWL}`;
+  } else { dwlLabel.textContent=''; }
+
+  document.getElementById('formulaBox').innerHTML =
+    `Qd = 100 &minus; P = 100 &minus; ${P} = ${Qd}\n` +
+    `Qs = P = ${P}\n` +
+    `Quantity traded, Q = min(Qd, Qs) = ${Qt}\n\n` +
+    `Consumer surplus = (100&minus;P)&times;Q &minus; Q&sup2;/2 = ${CS}\n` +
+    `Producer surplus = P&times;Q &minus; Q&sup2;/2 = ${PS}\n` +
+    `Total surplus = CS + PS = ${TS}  (maximum possible = ${MAX_TS})\n` +
+    `Deadweight loss = ${MAX_TS} &minus; ${TS} = ${DWL}`;
+
+  if(P !== 50 || document.getElementById('insightBox').dataset.shown){
+    document.getElementById('insightBox').dataset.shown = '1';
+    document.getElementById('charWrap').style.display = 'flex';
+    const label = '<span class="name">Professor Vee</span>';
+    if(P === EQ_P){
+      document.getElementById('insightBox').innerHTML = label +
+        `<p>Back in our earbuds story: at $${P}, ${Qt} pairs trade. Buyers are sitting on $${CS} of consumer surplus combined, and sellers have earned $${PS} of producer surplus combined — $${TS} of total value created.</p>` +
+        `<p>Every pair that <i>could</i> profitably trade — where some buyer values it more than it costs some seller to make — does trade. Nobody profitable is left on the sidelines. That's why economists call $${P} the <b>efficient</b> price: zero deadweight loss.</p>`;
+    } else {
+      document.getElementById('insightBox').innerHTML = label +
+        `<p>Back in our earbuds story: at $${P}, only ${Qt} pairs trade, even though ${EQ_Q} would be possible at the right price. Buyers who did trade hold $${CS} of consumer surplus, sellers hold $${PS} of producer surplus — $${TS} total, versus the $${MAX_TS} that's possible.</p>` +
+        `<p>Somewhere out there, ${EQ_Q-Qt} more buyer-seller pairs exist who would <i>both</i> be glad to trade at a fair price — a buyer willing to pay more than some seller's cost. At $${P}, that handshake never happens for them. The $${DWL} it would have created isn't sitting in anyone's pocket. It just never comes into existence.</p>`;
+    }
+    document.getElementById('debriefBtn').style.display = 'block';
+  }
+}
+update();
+</script>
+</body>
+</html>
