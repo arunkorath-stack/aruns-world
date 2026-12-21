@@ -360,7 +360,7 @@ body.route-course #courseView{display:grid;grid-template-columns:240px 1fr}
 .dock-ctl button{min-height:52px;padding:0 22px;border-radius:999px;background:var(--white);font-weight:700;font-size:16px;transition:transform .15s}
 .dock-ctl button:active{transform:scale(.96)}
 .dock-ctl button.main{background:var(--accent)}
-.toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 18px;border-radius:999px;font-size:16px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 18px;border-radius:16px;font-size:16px;font-weight:500;line-height:1.35;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:min(420px,calc(100vw - 32px));text-align:center}
 .toast.show{opacity:1}
 .sheet{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,10,10,.35);padding:16px}
 .sheet.open{display:grid}
@@ -697,7 +697,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
   G.stop = function () { this.running = false; };
   G.loop = function (now) {
     if (!this.running) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000)); this.last = now;
     if (!this.paused) this.update(dt);
     this.draw();
     requestAnimationFrame(this._loop);
@@ -776,8 +776,12 @@ textarea:focus{outline:none;border-color:var(--ink)}
     s.t += dt; s.left = Math.max(0, m.duration - s.t);
     if (m.market === 'demand') { for (const g in s.S) s.S[g] = Math.max(0, s.S[g] - 0.25 * dt); }
     if (m.days) {
-      const d = Math.min(m.days, 1 + Math.floor(s.t / (m.duration / m.days)));
-      if (d !== s.day) { s.day = d; this.emit('day', d); this.say(d === 2 ? 'Day 2: festival! People want coconuts.' : 'Day 3: a storm. Fish are scarce and wanted.'); }
+      const d = Math.min(m.days, 1 + Math.max(0, Math.floor(s.t / (m.duration / m.days))));
+      if (d !== s.day && s.t > 0.05) {
+        s.day = d; this.emit('day', d);
+        if (d === 2) this.say('Day 2: festival! People want coconuts.');
+        else if (d === 3) this.say('Day 3: a storm. Fish are scarce and wanted.');
+      }
     }
     if (s.busy > 0) {
       s.busy -= dt;
@@ -1079,6 +1083,7 @@ function openGame(id){
   gameOpen = true; attract.stop();
   gm.classList.add('open'); document.documentElement.style.overflow = 'hidden';
   if(game){ game.stop(); }
+  const t0 = $('#toast'); if(t0){ t0.classList.remove('show'); t0.textContent = ''; } clearTimeout(toastT);
   game = new SaltGame(gcv, {model:id, on:onGameEvent});
   game.touch = matchMedia('(pointer: coarse)').matches;
   game.paused = true; game.start();
@@ -1162,7 +1167,7 @@ function showIntro(id){
       if(!v){ fb.textContent = 'Choose an answer first.'; return; }
       if(+v.value === B.check.a){ passed = true; fb.textContent = 'Correct. You are ready.'; $('#go').disabled = false; $('#go').focus(); }
       else fb.textContent = 'Not yet. '+B.check.hint+' Try again, or go back to the rules.'; });
-    const go = $('#go'); if(go) go.addEventListener('click', () => { if(!passed) return; $('#sh-intro').classList.remove('open'); game.paused = false; game.last = performance.now(); gcv.focus(); });
+    const go = $('#go'); if(go) go.addEventListener('click', () => { if(!passed) return; $('#sh-intro').classList.remove('open'); game.s.t = 0; game.last = performance.now(); game.paused = false; gcv.focus(); });
     setTimeout(() => { const t = card.querySelector('#go:not([disabled]), #b-next, input'); t && t.focus(); }, 30);
   }
   $('#sh-intro').classList.add('open');
