@@ -361,7 +361,7 @@ body.route-course #courseView{display:grid;grid-template-columns:240px 1fr}
 .dock-ctl button:active{transform:scale(.96)}
 .dock-ctl button.main{background:var(--accent)}
 .toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 18px;border-radius:16px;font-size:16px;font-weight:500;line-height:1.35;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:min(420px,calc(100vw - 32px));text-align:center}
-.toast.show{opacity:1}
+.toast.toast-on{opacity:1}
 .sheet{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,10,10,.35);padding:16px}
 .sheet.open{display:grid}
 .card-ui{background:var(--white);border-radius:18px;padding:28px;width:min(720px,100%);max-height:calc(100svh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.25)} /* taste-skill-ignore: dialog floats above the game */
@@ -910,25 +910,6 @@ textarea:focus{outline:none;border-color:var(--ink)}
     if (s.busy > 0) this.bubble(s.px, s.py - 58, s.busyKind === 'fish' ? 'Fishing…' : 'Resting…');
     s.floaters.forEach(f => { ctx.globalAlpha = Math.min(1, f.t * 1.5); ctx.fillStyle = f.color; ctx.font = '700 18px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.text, f.x, f.y); ctx.globalAlpha = 1; });
     ctx.restore();
-    { ctx.save(); ctx.fillStyle='lime'; ctx.font='14px monospace';
-      const lines = ['cw='+this.cw.toFixed(1)+' ch='+this.ch.toFixed(1), 'scale='+this.scale.toFixed(3), 't='+s.t.toFixed(3)+' day='+s.day];
-      try {
-        const te = document.getElementById('toast');
-        if (te) {
-          const tr = te.getBoundingClientRect(); const cs = getComputedStyle(te);
-          lines.push('tw='+tr.width.toFixed(1)); lines.push('th='+tr.height.toFixed(1));
-          lines.push('cls='+te.className); lines.push('len='+te.textContent.length);
-          lines.push('cssH='+cs.height); lines.push('cssW='+cs.width);
-          lines.push('disp='+cs.display); lines.push('pos='+cs.position);
-          lines.push('lhBox='+cs.lineHeight); lines.push('whSp='+cs.whiteSpace);
-          lines.push('maxH='+cs.maxHeight); lines.push('minH='+cs.minHeight);
-          lines.push('overfW='+cs.overflowWrap); lines.push('wordBr='+cs.wordBreak);
-          lines.push('contain='+cs.contain); lines.push('writMode='+cs.writingMode);
-          const par = te.parentElement; if (par) { const pcs = getComputedStyle(par); lines.push('parTag='+par.tagName); lines.push('parH='+pcs.height); lines.push('parDisp='+pcs.display); }
-        } else lines.push('NO #toast ELEMENT');
-      } catch(e) { lines.push('err:'+e.message); }
-      lines.forEach((ln,i) => ctx.fillText(ln, 744, 30 + i*16));
-      ctx.restore(); }
     // night tint at the end of each day
     if (m.days && !this.attract) {
       const dayLen = m.duration / m.days, into = (s.t % dayLen) / dayLen;
@@ -1102,7 +1083,7 @@ function openGame(id){
   gameOpen = true; attract.stop();
   gm.classList.add('open'); document.documentElement.style.overflow = 'hidden';
   if(game){ game.stop(); }
-  const t0 = $('#toast'); if(t0){ t0.classList.remove('show'); t0.textContent = ''; } clearTimeout(toastT);
+  const t0 = $('#toast'); if(t0){ t0.classList.remove('toast-on'); t0.textContent = ''; } clearTimeout(toastT);
   game = new SaltGame(gcv, {model:id, on:onGameEvent});
   game.touch = matchMedia('(pointer: coarse)').matches;
   game.paused = true; game.start();
@@ -1214,7 +1195,7 @@ let hudTimer = setInterval(() => { if(gameOpen) hud(); }, 120);
 let toastT;
 function onGameEvent(type, data){
   if(type === 'change') hud();
-  if(type === 'toast'){ const t = $('#toast'); t.textContent = data; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2400); }
+  if(type === 'toast'){ const t = $('#toast'); t.textContent = data; t.classList.add('toast-on'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('toast-on'), 2400); }
   if(type === 'market') showMarket();
   if(type === 'end') showEnd(data);
 }
