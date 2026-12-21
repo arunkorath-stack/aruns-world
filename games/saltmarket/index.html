@@ -997,6 +997,21 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 let mem = {best:{}, plays:{}, quiz:{}, notes:{}};
 function load(){ try{ const v = JSON.parse(localStorage.getItem('saltmarket.v1')); if(v) mem = Object.assign(mem, v); }catch(e){} }
 function save(){ try{ localStorage.setItem('saltmarket.v1', JSON.stringify(mem)); }catch(e){} }
+
+/* ---------- optional: report a finished round back to the teacher's gradebook ----------
+   quiz.html puts sid/cn/subj on this page's URL only when the student is signed in there; opened any other
+   way (standalone, "Open full screen" from an earlier tab, embedded elsewhere) this is simply absent and the
+   game stays exactly as before, local-only. Never blocks or slows the game if the request fails. */
+const IDENT = (()=>{ try{ const q=new URLSearchParams(location.search); const sid=q.get('sid'); return sid?{sid,cn:q.get('cn')||'',subj:q.get('subj')||''}:null; }catch(e){ return null; } })();
+let GAME_CFG=null;
+async function gameCfg(){ if(GAME_CFG) return GAME_CFG; try{ GAME_CFG=await (await fetch('../../config.json',{cache:'no-store'})).json(); }catch(e){ GAME_CFG={}; } return GAME_CFG; }
+async function postScore(game,label,score,outOf,extra){
+  if(!IDENT) return;
+  try{
+    const cfg=await gameCfg(); if(!cfg.scriptUrl) return;
+    await fetch(cfg.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submitGame',studentId:IDENT.sid,subject:IDENT.subj,game,label,score,outOf,extra:JSON.stringify(extra||{})}),redirect:'follow',cache:'no-store'});
+  }catch(e){ /* best effort — a game score is never required to finish or enjoy the game */ }
+}
 load();
 const gameMarks = id => (mem.best[id]||0) >= M[id].benchmark ? M[id].marks : 0;
 const quizMarks = () => ['supper','nets','market'].reduce((a,id)=>a+(mem.quiz[id]?0.5:0),0);
@@ -1240,6 +1255,7 @@ function closeMarket(){ $('#sh-market').classList.remove('open'); game.closeMark
 function showEnd(r){
   const id = r.model, m = M[id], prev = mem.best[id]||0, best = Math.max(prev, r.score);
   mem.best[id] = best; mem.plays[id] = (mem.plays[id]||0)+1; save();
+  postScore('saltmarket', m.scoreLabel, r.score, m.benchmark, {level:id, title:m.title, concept:m.concept, achieved:!!r.achieved, marks:m.marks, play:mem.plays[id]});
   $('#end-card').innerHTML = '<h2>Round over · '+m.title+'</h2>'+
    '<div class="result"><span class="sc">'+r.score+'</span><span>'+m.scoreLabel.toLowerCase()+'</span><span class="badge '+(r.achieved?'ok':'no')+'">'+(r.achieved?'Benchmark reached: '+m.marks+' marks':'Benchmark is '+m.benchmark)+'</span></div>'+
    (r.score>prev && prev ? '<p style="margin-top:10px">New personal best (was '+prev+').</p>' : '')+

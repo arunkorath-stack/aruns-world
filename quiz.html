@@ -578,9 +578,9 @@ const GAMES=[
   {id:'bullwhip',subject:isPSC,tab:'📦 Supply Chain Game',title:'Supply Chain Game: the bullwhip effect',src:'games/bullwhip/',
    about:'Run one company in a chain of four — Retailer, Wholesaler, Distributor or Factory. Order stock every week, fight delays, and see how small changes in customer demand turn into huge swings up the chain. Play as often as you like; it does not count towards your marks.'},
   {id:'saltmarket',subject:isMICRO,tab:'🏝️ Saltmarket: island economy',title:'Saltmarket: the island economy',src:'games/saltmarket/#course',
-   about:'Three short levels on one island. Eat coconuts to learn diminishing marginal utility, choose between coconuts and fish to learn opportunity cost, and sell at a market whose price falls with every sale to learn the demand curve. Each level starts with its goal and a quick check. Scores stay on your own device.'},
+   about:'Three short levels on one island. Eat coconuts to learn diminishing marginal utility, choose between coconuts and fish to learn opportunity cost, and sell at a market whose price falls with every sale to learn the demand curve. Each level starts with its goal and a quick check. Signed in, your best score on each level is recorded under your name in the teacher panel\'s Game scores; played signed out, scores stay only on this device.'},
   {id:'cafequest',subject:isMICRO,tab:'☕ Kalba Café Quest',title:'Kalba Café Quest: model vs. mess',src:'games/cafequest/',
-   about:'Walk a fictional Kalba campus, run your own café and build (then rebuild) the economic model behind it, classifying positive vs normative claims along the way. Enter your team name and class code (ECOM151) to start. Scores and the academic-assessment review stay on your own device — use "Export team report" at the end and send the downloaded JSON file to your teacher, or have your teacher use the game\'s own "Import student JSON reports" screen to build a combined class leaderboard. It does not feed the Students & attempts tab in the teacher panel.'}
+   about:'Walk a fictional Kalba campus, run your own café and build (then rebuild) the economic model behind it, classifying positive vs normative claims along the way. Signed in, your team name is filled in for you and your final score is recorded under your name in the teacher panel\'s Game scores. The in-game "Export team report" / "Import student JSON reports" screen is still there too, for anyone playing signed out.'}
 ];
 let worldTab='chapters',curGame=null;
 function gamesFor(s){return GAMES.filter(g=>g.subject(s))}
@@ -604,13 +604,24 @@ function showWorldTab(tab){
   if(g)openGame(curGame);
   if(isPSC(S.subject)||isMICRO(S.subject))history.replaceState(null,'','#'+(g?'games':'chapters')+'/'+S.subject.code);
 }
+/* Signed-in students carry their studentId/codename into a game's URL (sid/cn/subj), same trust level as the
+   quiz's own submit() which already sends studentId from the browser. A game reads these to post its own result
+   back to the Sheet (action=submitGame) without needing its own sign-in step. No identity on the URL (not signed
+   in, or opened outside this site) just means the game stays local-only, exactly as before. */
+function gameUrl(g){
+  if(!(S.student&&S.confirmed))return g.src;
+  const ident='sid='+encodeURIComponent(S.student.studentId)+'&cn='+encodeURIComponent(S.student.codename)+'&subj='+encodeURIComponent(S.subject.code);
+  const hi=g.src.indexOf('#'),base=hi>=0?g.src.slice(0,hi):g.src,hash=hi>=0?g.src.slice(hi):'';
+  return base+(base.indexOf('?')>=0?'&':'?')+ident+hash;
+}
 function openGame(id){
   const list=gamesFor(S.subject);const g=list.find(x=>x.id===id)||list[0];if(!g)return;
   const tabs=`<div class="subtabs" role="tablist" aria-label="Games">${list.map(x=>`<button type="button" role="tab" class="btn s ${x.id===g.id?'':'g'}" aria-selected="${x.id===g.id}" onclick="openGame('${x.id}')">${esc(x.tab)}</button>`).join('')}</div>`;
   if(curGame===g.id&&$('#worldGames iframe')){$('#worldGames .subtabs').outerHTML=tabs;return;} // keep a game in progress
   curGame=g.id;
+  const url=gameUrl(g);
   const cls=g.id==='bullwhip'&&CFG.beerGameUrl?`<div class="note classmode">🏫 <b>Class game with your classmates:</b> when your teacher starts a class game, open <a href="${esc(CFG.beerGameUrl)}" target="_blank" rel="noopener">${esc(CFG.beerGameUrl.replace(/^https?:\/\//,''))}</a> and type the class code.</div>`:'';
-  $('#worldGames').innerHTML=`${tabs}<div class="gamehead"><div><h2 style="margin:4px 0 6px">${esc(g.title)}</h2><p>${esc(g.about)}</p></div><a class="btn g s fullscr" href="${esc(g.src)}" target="_blank" rel="noopener">Open full screen ↗</a><a class="btn playm" href="${esc(g.src)}">▶ Play the game</a></div><iframe class="gameframe" src="${esc(g.src)}" title="${esc(g.title)}" loading="lazy"></iframe>${cls}`;
+  $('#worldGames').innerHTML=`${tabs}<div class="gamehead"><div><h2 style="margin:4px 0 6px">${esc(g.title)}</h2><p>${esc(g.about)}</p></div><a class="btn g s fullscr" href="${esc(url)}" target="_blank" rel="noopener">Open full screen ↗</a><a class="btn playm" href="${esc(url)}">▶ Play the game</a></div><iframe class="gameframe" src="${esc(url)}" title="${esc(g.title)}" loading="lazy"></iframe>${cls}`;
   snd('tick');
 }
 function renderWho(){$('#who').innerHTML=(S.student?`Playing as <b>${esc(S.student.codename)}</b> <button class="link" onclick="signOut()">not you?</button>`:'<span>Not signed in</span>')+`<button class="icon" title="sound" onclick="toggleMute()">${muted?'🔇':'🔊'}</button>`}

@@ -2,7 +2,7 @@
  * Chapter Quiz Hub — Google Apps Script backend
  * University of Kalba · Dr Arun Korath
  *
- * Tabs created by setup(): Subjects, Chapters, Questions, Videos, Students, Attempts
+ * Tabs created by setup(): Subjects, Chapters, Questions, Videos, Students, Attempts, Answers, GameAttempts
  * Deploy: Extensions → Apps Script → paste → Deploy → New deployment → Web app
  *         Execute as: Me · Who has access: Anyone → copy the /exec URL into config.json
  * Then run setup() once from the editor (it creates the tabs and a teacher key).
@@ -15,7 +15,8 @@ const SHEETS = {
   Videos:    ['id','subject','chapter','title','url','minutes','added'],
   Students:  ['studentId','name','codename','subject','firstSeen','lastSeen'],
   Attempts:  ['attemptId','when','studentId','codename','subject','chapter','quiz','score','total','seconds','attemptNo','detail'],
-  Answers:   ['attemptId','when','studentId','codename','subject','chapter','quiz','stop','chance','questionId','sec','clo','chosen','correct','ok','seconds','studied']
+  Answers:   ['attemptId','when','studentId','codename','subject','chapter','quiz','stop','chance','questionId','sec','clo','chosen','correct','ok','seconds','studied'],
+  GameAttempts: ['attemptId','when','studentId','codename','subject','game','label','score','outOf','extra']
 };
 const ANIMALS = ['Falcon','Oryx','Gazelle','Dhow','Camel','Saker','Houbara','Pearl','Dune','Mangrove','Ghaf','Palm','Coral','Sidr','Oud','Sand','Wadi','Hawk','Ibex','Saluki'];
 
@@ -55,8 +56,8 @@ function doPost(e){
 function handle(p){
   try{
     const a=p.action||'';
-    const pub={subjects, register, getQuiz, submit, dashboard, myProgress, videos};
-    const tch={seedQuestions, listQuestions, setQuestion, deleteQuestion, listStudents, exportAttempts, addVideo, deleteVideo, upsertSubject, upsertChapter, stats, voidAttempt};
+    const pub={subjects, register, getQuiz, submit, dashboard, myProgress, videos, submitGame};
+    const tch={seedQuestions, listQuestions, setQuestion, deleteQuestion, listStudents, exportAttempts, addVideo, deleteVideo, upsertSubject, upsertChapter, stats, voidAttempt, exportGameAttempts, voidGameAttempt};
     if(pub[a]) return out(pub[a](p));
     if(tch[a]){ if(!teacherOK(p)) return out({error:'teacher key required'}); return out(tch[a](p)); }
     return out({error:'unknown action',ok:false});
@@ -157,6 +158,18 @@ function myProgress(p){
   return {progress:prog,levels:nl.levels,open:nl.open||[],next:nl.next,allDone:nl.allDone};
 }
 function videos(p){ return {videos:rows('Videos').filter(v=>v.subject===p.subject).map(v=>({id:v.id,chapter:v.chapter===''?0:+v.chapter,title:v.title,url:String(v.url),minutes:v.minutes}))}; }
+/* Games (Saltmarket, Kalba Café Quest, …) are ungraded practice by default; a game page posts here only when a
+   signed-in student finishes a round, so this records the result against their real studentId/codename just like
+   a quiz attempt, in its own GameAttempts tab, without touching the quiz Attempts/Answers tabs at all. */
+function submitGame(p){
+  const id=String(p.studentId||'').trim(); if(!id) return {error:'studentId required'};
+  const st=rows('Students').find(r=>String(r.studentId).trim().toUpperCase()===id.toUpperCase()); if(!st) return {error:'Please sign in on the course site first.'};
+  if(!p.game) return {error:'game required'};
+  const attemptId=Utilities.getUuid(), now=new Date();
+  let extra=p.extra; if(extra&&typeof extra!=='string'){ try{ extra=JSON.stringify(extra); }catch(e){ extra=String(extra); } }
+  appendObj('GameAttempts',{attemptId,when:now,studentId:st.studentId,codename:st.codename,subject:String(p.subject||''),game:String(p.game),label:String(p.label||'Score'),score:+p.score||0,outOf:(p.outOf===undefined||p.outOf==='')?'':+p.outOf,extra:extra||''});
+  return {ok:true,codename:st.codename};
+}
 function dashboard(p){
   const subject=p.subject; const at=rows('Attempts').filter(r=>r.subject===subject).sort((a,b)=>new Date(a.when)-new Date(b.when));
   const chs=rows('Chapters').filter(c=>c.subject===subject).sort((a,b)=>+a.chapter-+b.chapter);
@@ -201,4 +214,6 @@ function deleteVideo(p){ const s=sh('Videos'); const data=s.getDataRange().getVa
 function upsertSubject(p){ const s=sh('Subjects'); const data=s.getDataRange().getValues(); for(let i=1;i<data.length;i++){ if(data[i][0]===p.code){ s.getRange(i+1,1,1,5).setValues([[p.code,p.title,p.term||data[i][2],p.sort||data[i][3],p.active===undefined?data[i][4]:p.active]]); return {ok:true}; } } appendObj('Subjects',{code:p.code,title:p.title,term:p.term||'',sort:p.sort||99,active:true}); return {ok:true,created:true}; }
 function upsertChapter(p){ const s=sh('Chapters'); const data=s.getDataRange().getValues(); for(let i=1;i<data.length;i++){ if(data[i][0]===p.subject&&+data[i][1]===+p.chapter){ s.getRange(i+1,3,1,3).setValues([[p.title||data[i][2],p.clos||data[i][3],p.active===undefined?data[i][4]:p.active]]); return {ok:true}; } } appendObj('Chapters',{subject:p.subject,chapter:+p.chapter,title:p.title||('Chapter '+p.chapter),clos:p.clos||'',active:true}); return {ok:true,created:true}; }
 function voidAttempt(p){ const s=sh('Attempts'); const data=s.getDataRange().getValues(); let found=false; for(let i=data.length-1;i>=1;i--){ if(data[i][0]===p.attemptId){ s.deleteRow(i+1); found=true; } } const a=sh('Answers'); const d2=a.getDataRange().getValues(); for(let i=d2.length-1;i>=1;i--){ if(d2[i][0]===p.attemptId) a.deleteRow(i+1); } return found?{ok:true}:{error:'not found'}; }
-function stats(){ return {subjects:rows('Subjects').length,chapters:rows('Chapters').length,questions:rows('Questions').length,published:rows('Questions').filter(q=>q.status==='published').length,videos:rows('Videos').length,students:rows('Students').length,attempts:rows('Attempts').length}; }
+function exportGameAttempts(p){ return {gameAttempts:rows('GameAttempts').filter(r=>!p.subject||r.subject===p.subject), students:rows('Students')}; }
+function voidGameAttempt(p){ const s=sh('GameAttempts'); const data=s.getDataRange().getValues(); for(let i=data.length-1;i>=1;i--){ if(data[i][0]===p.attemptId){ s.deleteRow(i+1); return {ok:true}; } } return {error:'not found'}; }
+function stats(){ return {subjects:rows('Subjects').length,chapters:rows('Chapters').length,questions:rows('Questions').length,published:rows('Questions').filter(q=>q.status==='published').length,videos:rows('Videos').length,students:rows('Students').length,attempts:rows('Attempts').length,gameAttempts:rows('GameAttempts').length}; }

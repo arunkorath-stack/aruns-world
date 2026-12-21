@@ -659,6 +659,19 @@ const SAVE="kalbaCafeQuest.v1",BOARD_KEY="kalbaCafeBoard.v1", CONFIG_KEY="kalbaC
 const MARKS=[["base","Original pricing decision",20],["variables","Relevant economic variables",20],["assumptions","Assumptions audit",15],["revised","Revised pricing decision",20],["reason","Economic reasoning",10],["quiz","Positive vs. normative",15]];
 function read(key,def){try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}}
 function write(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch{return false}}
+/* ---------- optional: report the finished game back to the teacher's gradebook ----------
+   quiz.html puts sid/cn/subj on this page's URL only when the student is signed in there; opened any other
+   way (standalone, "Open full screen" from an earlier tab, embedded elsewhere) this is simply absent and the
+   game stays exactly as before, local-only (team name + Lecturer-desk JSON export/import). Never blocks or
+   slows the game if the request fails. */
+const IDENT=(()=>{try{const q=new URLSearchParams(location.search);const sid=q.get("sid");return sid?{sid,cn:q.get("cn")||"",subj:q.get("subj")||""}:null}catch{return null}})();
+if(IDENT&&IDENT.cn){const ti=document.getElementById("team");if(ti&&!ti.value)ti.value=IDENT.cn;}
+let GAME_CFG=null;
+async function gameCfg(){if(GAME_CFG)return GAME_CFG;try{GAME_CFG=await(await fetch("../../config.json",{cache:"no-store"})).json()}catch{GAME_CFG={}}return GAME_CFG}
+async function postScore(game,label,score,outOf,extra){
+ if(!IDENT)return;
+ try{const cfg=await gameCfg();if(!cfg.scriptUrl)return;await fetch(cfg.scriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"submitGame",studentId:IDENT.sid,subject:IDENT.subj,game,label,score,outOf,extra:JSON.stringify(extra||{})}),redirect:"follow",cache:"no-store"})}catch{/* best effort — a game score is never required to finish or enjoy the game */}
+}
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const cash=n=>"AED "+Number(n).toLocaleString("en-AE",{maximumFractionDigits:2});
 function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
@@ -832,7 +845,7 @@ function handle(action,el){
  if(action==="submit-audit"&&state.phase==="audit"){let e=activeEvents(state);if(e.length!==4||!e.every(x=>state.classifications[x.id]))return;state.scores.variables=5*e.filter(e=>state.classifications[e.id]===(e.assumption?"relevant":"irrelevant")).length;let trueAss=new Set(e.map(e=>e.assumption).filter(Boolean));state.scores.assumptions=3*ASSUMPTIONS.filter(([id])=>state.assumptions.includes(id)===trueAss.has(id)).length;advance("price2","Audit locked. Measured effects are waiting at the pricing terminal.");return}
  if(action==="choose-reason"&&state.phase==="day2"){draftReason=v;dayReport(true,true);return}
  if(action==="submit-reason"&&state.phase==="day2"){if(!draftReason||!state.note.trim())return;state.reason=draftReason;state.scores.reason=state.reason===REASONS[0][0]?10:0;advance("quiz","Visit the economics professor in the academic wing.");return}
- if(action==="quiz-answer"&&state.phase==="quiz"&&["Positive","Normative"].includes(v)){let i=state.quizIndex;state.quiz[i]=v;state.quizIndex++;save();if(state.quizIndex<QUIZ.length){ping();quiz()}else{state.scores.quiz=3*QUIZ.filter((q,i)=>state.quiz[i]===q[1]).length;state.finished=true;state.finishedAt=new Date().toISOString();state.phase="debrief";storeResult();updateHUD();debrief();ping(980,.25)}return}
+ if(action==="quiz-answer"&&state.phase==="quiz"&&["Positive","Normative"].includes(v)){let i=state.quizIndex;state.quiz[i]=v;state.quizIndex++;save();if(state.quizIndex<QUIZ.length){ping();quiz()}else{state.scores.quiz=3*QUIZ.filter((q,i)=>state.quiz[i]===q[1]).length;state.finished=true;state.finishedAt=new Date().toISOString();state.phase="debrief";storeResult();updateHUD();debrief();ping(980,.25);postScore("cafequest","Score",scoreTotal(state),100,{team:state.team,profit:calc(state.revised,true,state).profit,scores:state.scores});}return}
  if(action==="export-report"&&state.finished){download(report(state),"kalba-cafe-"+safeName(state.team)+".json");return}
  if(action==="print"){window.print();return}
 }
