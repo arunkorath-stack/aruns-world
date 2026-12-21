@@ -1,0 +1,138 @@
+{
+ "subject": "MICRO",
+ "chapter": 13,
+ "title": "The Costs of Production",
+ "clos": [
+  "CLO4"
+ ],
+ "questions": [
+  {
+   "id": "CRO-13-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.1",
+   "stem": "What is the primary objective of a firm?",
+   "options": [
+    "To maximize profit",
+    "To minimize wages",
+    "To maximize production",
+    "To minimize taxes"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To maximize profit"
+  },
+  {
+   "id": "CRO-13-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.2",
+   "stem": "Which of these is an implicit cost for a factory owner?",
+   "options": [
+    "Foregone salary if the owner works elsewhere",
+    "Wages paid to workers",
+    "Cost of raw materials",
+    "Maintenance expenses"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Foregone salary if the owner works elsewhere"
+  },
+  {
+   "id": "CRO-13-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.3",
+   "stem": "In a real-world example, what happens if a factory adds more workers but has a limited number of machines?",
+   "options": [
+    "Output increases at a decreasing rate",
+    "Output steadily increases at the same rate",
+    "Output starts to decrease",
+    "There is no effect on output"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Output increases at a decreasing rate"
+  },
+  {
+   "id": "CRO-13-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.4",
+   "stem": "Which of the following is a fixed cost for a restaurant?",
+   "options": [
+    "Lease/rent for the building",
+    "Ingredients",
+    "Hourly wages",
+    "Utility bills"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Lease/rent for the building"
+  },
+  {
+   "id": "CRO-13-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.5",
+   "stem": "Why does the marginal cost curve typically rise as output increases?",
+   "options": [
+    "Diminishing marginal product",
+    "Increasing economies of scale",
+    "Decreasing returns to scale",
+    "Constant fixed costs"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Diminishing marginal product"
+  },
+  {
+   "id": "CRO-13-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.6",
+   "stem": "At what point does the marginal cost (MC) curve intersect the average total cost (ATC) curve?",
+   "options": [
+    "At the minimum point of the ATC",
+    "At the peak of the ATC",
+    "After the minimum point of the ATC",
+    "Before the minimum point of the ATC"
+   ],
+   "answer": 0,
+   "why": "Correct answer: At the minimum point of the ATC"
+  },
+  {
+   "id": "CRO-13-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.7",
+   "stem": "How does the long-run average total cost (LRATC) curve generally compare to short-run average total cost (SRATC) curves?",
+   "options": [
+    "LRATC is generally flatter",
+    "LRATC is generally steeper",
+    "SRATC is generally flatter",
+    "They have the same shape but different scales"
+   ],
+   "answer": 0,
+   "why": "Correct answer: LRATC is generally flatter"
+  },
+  {
+   "id": "CRO-13-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "13.8",
+   "stem": "In what situation do economies of scale occur in a manufacturing plant?",
+   "options": [
+    "When average total cost falls as output increases",
+    "When average total cost rises as output increases",
+    "When total fixed costs remain constant",
+    "When there are drastic changes in variable costs"
+   ],
+   "answer": 0,
+   "why": "Correct answer: When average total cost falls as output increases"
+  }
+ ]
+}

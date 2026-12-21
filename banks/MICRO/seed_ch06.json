@@ -1,0 +1,154 @@
+{
+ "subject": "MICRO",
+ "chapter": 6,
+ "title": "Supply, Demand, and Government Policies",
+ "clos": [
+  "CLO2"
+ ],
+ "questions": [
+  {
+   "id": "CRO-06-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.1",
+   "stem": "What is a price ceiling?",
+   "options": [
+    "A legal maximum on the price at which a good can be sold",
+    "A legal minimum on the price at which a good can be sold",
+    "A tax on sellers",
+    "A subsidy for buyers"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A legal maximum on the price at which a good can be sold"
+  },
+  {
+   "id": "CRO-06-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.2",
+   "stem": "What is a likely result of imposing a binding price ceiling below the equilibrium price in a market?",
+   "options": [
+    "A shortage of the good",
+    "A surplus of the good",
+    "No effect on the market",
+    "An increase in the equilibrium price"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A shortage of the good"
+  },
+  {
+   "id": "CRO-06-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.3",
+   "stem": "What is one effect of setting a minimum wage above the equilibrium wage?",
+   "options": [
+    "Increase in unemployment",
+    "Decrease in unemployment",
+    "No change in employment",
+    "Increase in demand for labor"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Increase in unemployment"
+  },
+  {
+   "id": "CRO-06-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.4",
+   "stem": "Who bears the greater burden of a tax when the supply of a good is more elastic than the demand?",
+   "options": [
+    "Buyers",
+    "Sellers",
+    "Government",
+    "Equally shared by buyers and sellers"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Buyers"
+  },
+  {
+   "id": "CRO-06-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.5",
+   "stem": "In the ice cream cone market, what happens if a $0.50 tax is levied on sellers?",
+   "options": [
+    "Supply curve shifts left",
+    "Supply curve shifts right",
+    "Demand curve shifts right",
+    "Demand curve shifts left"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Supply curve shifts left"
+  },
+  {
+   "id": "CRO-06-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.6",
+   "stem": "How does a $0.50 tax levied on buyers of ice cream affect the market?",
+   "options": [
+    "Shifts demand curve left",
+    "Shifts demand curve right",
+    "Shifts supply curve left",
+    "Shifts supply curve right"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Shifts demand curve left"
+  },
+  {
+   "id": "CRO-06-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.7",
+   "stem": "What happens to the market equilibrium price and quantity when a tax is levied on sellers versus buyers in the ice cream cone market?",
+   "options": [
+    "Same effects regardless of who is taxed",
+    "Different effects depending on who is taxed",
+    "Only affects sellers",
+    "Only affects buyers"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Same effects regardless of who is taxed"
+  },
+  {
+   "id": "CRO-06-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.8",
+   "stem": "If the supply of labor is less elastic than the demand, who bears the majority of a payroll tax?",
+   "options": [
+    "Workers",
+    "Firms",
+    "Government",
+    "Consumers"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Workers"
+  },
+  {
+   "id": "CRO-06-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "6.9",
+   "stem": "Why do economists criticize rent control as an aid to the poor?",
+   "options": [
+    "It decreases the quality of housing and availability",
+    "It increases the quality of housing",
+    "It makes more housing available",
+    "It helps most renters equally"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It decreases the quality of housing and availability"
+  }
+ ]
+}

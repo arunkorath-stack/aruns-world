@@ -1,0 +1,138 @@
+{
+ "subject": "MICRO",
+ "chapter": 15,
+ "title": "Monopoly",
+ "clos": [
+  "CLO4"
+ ],
+ "questions": [
+  {
+   "id": "CRO-15-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.1",
+   "stem": "Which of the following illustrates price discrimination?",
+   "options": [
+    "A coffee shop charging different prices for the same drink based on location",
+    "A bookstore having a flat discount on all books",
+    "A supermarket offering a loyalty card",
+    "A car dealership offering the same price to all customers"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A coffee shop charging different prices for the same drink based on location"
+  },
+  {
+   "id": "CRO-15-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.2",
+   "stem": "In monopoly profit maximization, at what point does the monopolist produce?",
+   "options": [
+    "Where marginal revenue equals marginal cost",
+    "Where price equals marginal cost",
+    "Where price equals average total cost",
+    "Where marginal cost equals average revenue"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Where marginal revenue equals marginal cost"
+  },
+  {
+   "id": "CRO-15-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.3",
+   "stem": "Why does a monopolist produce where marginal revenue equals marginal cost?",
+   "options": [
+    "To maximize profit",
+    "To maximize total revenue",
+    "To minimize costs",
+    "To equilibrate supply and demand"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To maximize profit"
+  },
+  {
+   "id": "CRO-15-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.4",
+   "stem": "What is unique about a monopoly's demand curve?",
+   "options": [
+    "It is the same as the market demand curve",
+    "It is perfectly elastic",
+    "It slopes upward",
+    "It is a horizontal line"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It is the same as the market demand curve"
+  },
+  {
+   "id": "CRO-15-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.5",
+   "stem": "Which of the following is NOT a cause of monopoly?",
+   "options": [
+    "High variable costs",
+    "Control of a key resource",
+    "Government regulation",
+    "Economies of scale"
+   ],
+   "answer": 0,
+   "why": "Correct answer: High variable costs"
+  },
+  {
+   "id": "CRO-15-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.6",
+   "stem": "Why does a monopoly not have a supply curve?",
+   "options": [
+    "Supply is determined by the monopolist's demand curve",
+    "It does not operate under perfect competition",
+    "Supply is not dependent on price",
+    "The monopolist is a price maker"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Supply is determined by the monopolist's demand curve"
+  },
+  {
+   "id": "CRO-15-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.7",
+   "stem": "Which of the following indicates market power in a monopoly?",
+   "options": [
+    "Ability to set prices above marginal cost",
+    "Selling identical products",
+    "Lack of government regulation",
+    "High competition"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Ability to set prices above marginal cost"
+  },
+  {
+   "id": "CRO-15-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "15.8",
+   "stem": "What is a common barrier to entry in a monopoly market?",
+   "options": [
+    "Economies of scale",
+    "Low capital requirements",
+    "High levels of competition",
+    "Free market entry"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Economies of scale"
+  }
+ ]
+}

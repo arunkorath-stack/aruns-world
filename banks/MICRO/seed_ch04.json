@@ -1,0 +1,154 @@
+{
+ "subject": "MICRO",
+ "chapter": 4,
+ "title": "The Market Forces of Supply and Demand",
+ "clos": [
+  "CLO1"
+ ],
+ "questions": [
+  {
+   "id": "CRO-04-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.1",
+   "stem": "What does a rightward shift in the demand curve indicate?",
+   "options": [
+    "An increase in quantity demanded at any given price",
+    "A decrease in quantity demanded at any given price",
+    "No change in quantity demanded at any given price",
+    "Price remains fixed irrespective of demand"
+   ],
+   "answer": 0,
+   "why": "Correct answer: An increase in quantity demanded at any given price"
+  },
+  {
+   "id": "CRO-04-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.2",
+   "stem": "How does an increase in the price of sugar affect the supply curve for ice cream?",
+   "options": [
+    "Shifts the supply curve to the left",
+    "Shifts the supply curve to the right",
+    "Causes a movement along the supply curve",
+    "Does not affect the supply curve"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Shifts the supply curve to the left"
+  },
+  {
+   "id": "CRO-04-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.3",
+   "stem": "What happens to the equilibrium price and quantity if both demand and supply curves shift to the right?",
+   "options": [
+    "Quantity rises, but the effect on price is ambiguous",
+    "Price rises, quantity rises",
+    "Price falls, quantity rises",
+    "Price and quantity both fall"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Quantity rises, but the effect on price is ambiguous"
+  },
+  {
+   "id": "CRO-04-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.4",
+   "stem": "According to the law of demand, what is likely to happen when ice cream prices fall?",
+   "options": [
+    "The quantity demanded of ice cream increases",
+    "The quantity demanded of ice cream decreases",
+    "The quantity demanded of ice cream remains the same",
+    "The quantity supplied decreases"
+   ],
+   "answer": 0,
+   "why": "Correct answer: The quantity demanded of ice cream increases"
+  },
+  {
+   "id": "CRO-04-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.5",
+   "stem": "What is the consequence of a price set below the equilibrium price?",
+   "options": [
+    "A shortage of goods",
+    "A surplus of goods",
+    "Equilibrium is maintained",
+    "Market stability"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A shortage of goods"
+  },
+  {
+   "id": "CRO-04-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.6",
+   "stem": "When does a surplus occur in the ice-cream market?",
+   "options": [
+    "When the quantity supplied exceeds the quantity demanded",
+    "When the quantity demanded exceeds the quantity supplied",
+    "When the market is at equilibrium",
+    "When input prices fall"
+   ],
+   "answer": 0,
+   "why": "Correct answer: When the quantity supplied exceeds the quantity demanded"
+  },
+  {
+   "id": "CRO-04-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.7",
+   "stem": "Which of the following can cause the supply curve for ice cream to shift to the right?",
+   "options": [
+    "Improvement in ice-cream making technology",
+    "An increase in the price of sugar",
+    "A rise in the price of ice cream",
+    "Decrease in consumer income"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Improvement in ice-cream making technology"
+  },
+  {
+   "id": "CRO-04-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.8",
+   "stem": "What effect does a rise in the price of a complement, such as cones, have on the demand for ice cream?",
+   "options": [
+    "Decreases demand for ice cream",
+    "Increases demand for ice cream",
+    "No effect on demand for ice cream",
+    "Increases supply of ice cream"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Decreases demand for ice cream"
+  },
+  {
+   "id": "CRO-04-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "4.9",
+   "stem": "If there is an excess supply of ice cream in the market, what is the market's response according to the law of supply and demand?",
+   "options": [
+    "Prices will fall, reducing the excess supply",
+    "Prices will rise, increasing supply further",
+    "Quantities supplied will increase",
+    "Demand will decrease"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Prices will fall, reducing the excess supply"
+  }
+ ]
+}

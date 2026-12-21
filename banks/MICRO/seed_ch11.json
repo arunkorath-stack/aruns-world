@@ -1,0 +1,138 @@
+{
+ "subject": "MICRO",
+ "chapter": 11,
+ "title": "Public Goods and Common Resources",
+ "clos": [
+  "CLO3"
+ ],
+ "questions": [
+  {
+   "id": "CRO-11-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.1",
+   "stem": "Which of the following is a characteristic of a public good? Consider national defense as an example.",
+   "options": [
+    "Non-excludable",
+    "Excludable",
+    "Rival in consumption",
+    "None of the above"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Non-excludable"
+  },
+  {
+   "id": "CRO-11-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.2",
+   "stem": "What is the free-rider problem? Consider people using a public park without contributing to its maintenance.",
+   "options": [
+    "A situation where those who do not pay for a good cannot be excluded from its consumption",
+    "A situation where people pay for goods they do not consume",
+    "A situation where all users of a good pay the same amount",
+    "A situation that occurs only with private goods"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A situation where those who do not pay for a good cannot be excluded from its consumption"
+  },
+  {
+   "id": "CRO-11-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.3",
+   "stem": "How can the government address market failures associated with public goods? Think about how street lighting is provided.",
+   "options": [
+    "By providing the good directly",
+    "By ignoring the problem",
+    "By subsidizing private businesses",
+    "By removing all taxes"
+   ],
+   "answer": 0,
+   "why": "Correct answer: By providing the good directly"
+  },
+  {
+   "id": "CRO-11-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.4",
+   "stem": "What is the primary purpose of cost-benefit analysis in public goods provision? Consider the evaluation of a new public library.",
+   "options": [
+    "To compare the total costs and benefits to society",
+    "To determine the production cost only",
+    "To assess only the benefits of private goods",
+    "To eliminate government intervention"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To compare the total costs and benefits to society"
+  },
+  {
+   "id": "CRO-11-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.5",
+   "stem": "Why does the Tragedy of the Commons occur? Consider overfishing in international waters.",
+   "options": [
+    "Because individuals neglect the negative externality of overuse",
+    "Because no one uses the common resource",
+    "Because the resource is neither excludable nor rival in consumption",
+    "Because the government controls the resource"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Because individuals neglect the negative externality of overuse"
+  },
+  {
+   "id": "CRO-11-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.6",
+   "stem": "Which of the following is an example of a public good provided by the government? Think about services that everyone benefits from.",
+   "options": [
+    "National defense",
+    "Ice cream cones",
+    "Private tutoring",
+    "Subscription-based online services"
+   ],
+   "answer": 0,
+   "why": "Correct answer: National defense"
+  },
+  {
+   "id": "CRO-11-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.7",
+   "stem": "Which type of good is most efficiently allocated by the market? Think about items like clothing and food.",
+   "options": [
+    "Private goods",
+    "Public goods",
+    "Common resources",
+    "Club goods"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Private goods"
+  },
+  {
+   "id": "CRO-11-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "11.8",
+   "stem": "Why is determining the optimal level of public goods provision challenging? Consider the example of deciding how much national defense is needed.",
+   "options": [
+    "Because it requires measuring total benefits and costs to society",
+    "Due to changing consumer preferences",
+    "Because public goods are typically very expensive",
+    "Because private markets do not provide public goods"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Because it requires measuring total benefits and costs to society"
+  }
+ ]
+}

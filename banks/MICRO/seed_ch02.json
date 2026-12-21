@@ -1,0 +1,186 @@
+{
+ "subject": "MICRO",
+ "chapter": 2,
+ "title": "Thinking Like an Economist",
+ "clos": [
+  "CLO1"
+ ],
+ "questions": [
+  {
+   "id": "CRO-02-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.1",
+   "stem": "How do economists approach their study of the economy?",
+   "options": [
+    "By making assumptions and building mathematical models",
+    "By reading economic literature exclusively",
+    "By solely using historical data",
+    "By relying purely on natural observations without any modeling"
+   ],
+   "answer": 0,
+   "why": "Correct answer: By making assumptions and building mathematical models"
+  },
+  {
+   "id": "CRO-02-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.2",
+   "stem": "What is the primary purpose of economic models?",
+   "options": [
+    "To simplify reality in order to improve understanding",
+    "To provide exact replicas of economic reality",
+    "To detail all possible economic variables",
+    "To depict economic theories without any assumptions"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To simplify reality in order to improve understanding"
+  },
+  {
+   "id": "CRO-02-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.3",
+   "stem": "In the circular-flow diagram, households are:",
+   "options": [
+    "Sellers of factors of production and buyers of goods and services",
+    "Buyers of factors of production and sellers of goods and services",
+    "Only buyers of goods and services",
+    "Only sellers of factors of production"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Sellers of factors of production and buyers of goods and services"
+  },
+  {
+   "id": "CRO-02-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.4",
+   "stem": "What is the opportunity cost of moving from point A to point B on a production possibilities frontier (PPF)?",
+   "options": [
+    "The amount of the other good that must be forgone",
+    "The total resources used in production",
+    "The total cost of production",
+    "There is no opportunity cost involved"
+   ],
+   "answer": 0,
+   "why": "Correct answer: The amount of the other good that must be forgone"
+  },
+  {
+   "id": "CRO-02-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.5",
+   "stem": "Why do economists make assumptions in their models?",
+   "options": [
+    "To simplify the complex world and make it easier to understand",
+    "To make their models more complex",
+    "To include every possible detail of the economy",
+    "To confuse non-economists"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To simplify the complex world and make it easier to understand"
+  },
+  {
+   "id": "CRO-02-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.6",
+   "stem": "Which one of the following is a normative statement?",
+   "options": [
+    "The government should reduce taxes to boost economic growth.",
+    "The unemployment rate is currently at 5%.",
+    "A higher minimum wage will lead to less employment.",
+    "The inflation rate is higher this year than last year."
+   ],
+   "answer": 0,
+   "why": "Correct answer: The government should reduce taxes to boost economic growth."
+  },
+  {
+   "id": "CRO-02-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.7",
+   "stem": "Which one of the following is a positive statement?",
+   "options": [
+    "Unemployment benefits increase the unemployment rate.",
+    "The government ought to invest in renewable energy.",
+    "Lowering taxes is the best approach to economic growth.",
+    "Healthcare should be free for everyone."
+   ],
+   "answer": 0,
+   "why": "Correct answer: Unemployment benefits increase the unemployment rate."
+  },
+  {
+   "id": "CRO-02-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.8",
+   "stem": "Why do economists sometimes offer conflicting advice to policymakers?",
+   "options": [
+    "All of the above",
+    "Because they have different values or political philosophies",
+    "Due to different scientific judgments",
+    "Because of normative views about desirable policies"
+   ],
+   "answer": 0,
+   "why": "Correct answer: All of the above"
+  },
+  {
+   "id": "CRO-02-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.9",
+   "stem": "Which concept is most closely associated with the Production Possibilities Frontier (PPF)?",
+   "options": [
+    "Trade-offs",
+    "Circular flow",
+    "Market equilibrium",
+    "Price elasticity"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Trade-offs"
+  },
+  {
+   "id": "CRO-02-A10",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.10",
+   "stem": "What does a point on the Production Possibilities Frontier (PPF) represent?",
+   "options": [
+    "Efficient use of resources",
+    "Inefficient use of resources",
+    "Unattainable production level",
+    "Excessive production"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Efficient use of resources"
+  },
+  {
+   "id": "CRO-02-A11",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "2.11",
+   "stem": "Which branch of economics is concerned with economy-wide phenomena?",
+   "options": [
+    "Macroeconomics",
+    "Ecological economics",
+    "Microeconomics",
+    "Industrial economics"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Macroeconomics"
+  }
+ ]
+}

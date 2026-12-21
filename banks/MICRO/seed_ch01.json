@@ -1,0 +1,170 @@
+{
+ "subject": "MICRO",
+ "chapter": 1,
+ "title": "Ten Principles of Economics",
+ "clos": [
+  "CLO1"
+ ],
+ "questions": [
+  {
+   "id": "CRO-01-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.1",
+   "stem": "What fundamental economic problem causes people to face trade-offs?",
+   "options": [
+    "Scarcity",
+    "Abundance",
+    "Efficiency",
+    "Equality"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Scarcity"
+  },
+  {
+   "id": "CRO-01-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.2",
+   "stem": "What does opportunity cost mean in economics?",
+   "options": [
+    "The value of the next best alternative given up to obtain an item",
+    "The money spent on an item",
+    "The cost of all possible alternatives",
+    "The cost of goods and services"
+   ],
+   "answer": 0,
+   "why": "Correct answer: The value of the next best alternative given up to obtain an item"
+  },
+  {
+   "id": "CRO-01-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.3",
+   "stem": "Rational people think at the margin. Which of the following scenarios best demonstrates marginal thinking?",
+   "options": [
+    "Deciding to produce one more unit of a good if the benefit exceeds the cost",
+    "Choosing to study for one extra hour instead of watching TV",
+    "Buying a cheaper brand of coffee to save money",
+    "Checking social media frequently to stay updated"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Deciding to produce one more unit of a good if the benefit exceeds the cost"
+  },
+  {
+   "id": "CRO-01-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.4",
+   "stem": "People respond to incentives. Which of the following scenarios best illustrates this concept?",
+   "options": [
+    "A store offers discounts to customers who buy in bulk",
+    "A company changes its logo",
+    "A student decides to study a new subject out of curiosity",
+    "A government regulates pollution"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A store offers discounts to customers who buy in bulk"
+  },
+  {
+   "id": "CRO-01-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.5",
+   "stem": "How does trade benefit a society?",
+   "options": [
+    "It allows individuals to specialize in what they do best",
+    "It reduces competition",
+    "It encourages self-sufficiency",
+    "It decreases the market size"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It allows individuals to specialize in what they do best"
+  },
+  {
+   "id": "CRO-01-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.6",
+   "stem": "Why are markets considered a good way to organize economic activity?",
+   "options": [
+    "They coordinate decentralized decisions effectively through price signals",
+    "They are always regulated by the government",
+    "They limit competition",
+    "They ensure equal wealth distribution"
+   ],
+   "answer": 0,
+   "why": "Correct answer: They coordinate decentralized decisions effectively through price signals"
+  },
+  {
+   "id": "CRO-01-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.7",
+   "stem": "Governments can sometimes improve market outcomes. Which of the following scenarios best illustrates this intervention?",
+   "options": [
+    "Regulating a monopoly to prevent price gouging",
+    "Setting up more private businesses",
+    "Allowing free trade without interference",
+    "Increasing competition by reducing taxes"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Regulating a monopoly to prevent price gouging"
+  },
+  {
+   "id": "CRO-01-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.8",
+   "stem": "How does productivity influence a country's standard of living?",
+   "options": [
+    "It affects the ability to produce goods and services",
+    "It determines the amount of natural resources",
+    "It influences the level of foreign aid received",
+    "It is determined by the population size"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It affects the ability to produce goods and services"
+  },
+  {
+   "id": "CRO-01-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.9",
+   "stem": "What is a primary cause of inflation in an economy?",
+   "options": [
+    "Too much money in circulation",
+    "A sudden increase in productivity",
+    "Low consumer demand",
+    "Decrease in government spending"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Too much money in circulation"
+  },
+  {
+   "id": "CRO-01-A10",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "1.10",
+   "stem": "In the short run, what trade-off does society face between inflation and unemployment?",
+   "options": [
+    "A trade-off between inflation rates and unemployment levels",
+    "None, they are completely unrelated",
+    "A trade-off between a high standard of living and equality",
+    "There is a direct relationship where both always move together"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A trade-off between inflation rates and unemployment levels"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "subject": "MICRO",
+ "chapter": 10,
+ "title": "Externalities",
+ "clos": [
+  "CLO3"
+ ],
+ "questions": [
+  {
+   "id": "CRO-10-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.1",
+   "stem": "What is a negative externality?",
+   "options": [
+    "A cost imposed on third parties",
+    "A benefit enjoyed by third parties",
+    "A cost incurred by producers",
+    "A benefit to a single consumer"
+   ],
+   "answer": 0,
+   "why": "Correct answer: A cost imposed on third parties"
+  },
+  {
+   "id": "CRO-10-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.2",
+   "stem": "Which of the following is an example of a negative externality?",
+   "options": [
+    "Second-hand smoke affects non-smokers",
+    "First-hand smoke benefits smokers",
+    "Vaccinations helping reduce disease spread",
+    "A newly cleaned park enjoyed by visitors"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Second-hand smoke affects non-smokers"
+  },
+  {
+   "id": "CRO-10-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.3",
+   "stem": "How does a corrective tax address a negative externality?",
+   "options": [
+    "By internalizing the external cost",
+    "By subsidizing the polluter",
+    "By increasing production",
+    "By eliminating the market"
+   ],
+   "answer": 0,
+   "why": "Correct answer: By internalizing the external cost"
+  },
+  {
+   "id": "CRO-10-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.4",
+   "stem": "According to the Coase theorem, what determines if a private agreement can solve an externality problem?",
+   "options": [
+    "The absence of transaction costs",
+    "The initial distribution of rights",
+    "Government intervention",
+    "The size of the externality"
+   ],
+   "answer": 0,
+   "why": "Correct answer: The absence of transaction costs"
+  },
+  {
+   "id": "CRO-10-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.5",
+   "stem": "Why do economists often prefer corrective taxes over direct regulation for reducing negative externalities like pollution?",
+   "options": [
+    "Taxes provide ongoing incentives to reduce pollution",
+    "Corrective taxes are easier to implement",
+    "Regulations are more flexible",
+    "Taxes raise government revenue"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Taxes provide ongoing incentives to reduce pollution"
+  },
+  {
+   "id": "CRO-10-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.6",
+   "stem": "What is a primary limitation of the Coase theorem in the real world?",
+   "options": [
+    "It assumes no transaction costs",
+    "It only applies to small externalities",
+    "Government intervention is always necessary",
+    "It requires large groups of people"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It assumes no transaction costs"
+  },
+  {
+   "id": "CRO-10-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.7",
+   "stem": "How do market-based policies like pollution permits enhance economic efficiency?",
+   "options": [
+    "By allowing firms to choose the most cost-effective way to reduce pollution",
+    "By subsidizing all economic activities",
+    "By setting fixed pollution reduction targets for all firms",
+    "By removing all restrictions on production"
+   ],
+   "answer": 0,
+   "why": "Correct answer: By allowing firms to choose the most cost-effective way to reduce pollution"
+  },
+  {
+   "id": "CRO-10-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO3",
+   "sec": "10.8",
+   "stem": "Which of the following is a positive externality?",
+   "options": [
+    "Vaccinations reducing disease spread",
+    "Air pollution from factories",
+    "Noise from construction",
+    "Traffic congestion"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Vaccinations reducing disease spread"
+  }
+ ]
+}

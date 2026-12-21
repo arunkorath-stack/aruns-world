@@ -1,0 +1,154 @@
+{
+ "subject": "MICRO",
+ "chapter": 5,
+ "title": "Elasticity and Its Application",
+ "clos": [
+  "CLO1"
+ ],
+ "questions": [
+  {
+   "id": "CRO-05-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.1",
+   "stem": "If a popular limited edition sneaker is released and no more can be made, how would you describe the price elasticity of supply for these sneakers?",
+   "options": [
+    "Perfectly inelastic",
+    "Perfectly elastic",
+    "Unit elastic",
+    "Inelastic"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Perfectly inelastic"
+  },
+  {
+   "id": "CRO-05-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.2",
+   "stem": "If a popular music concert decides to increase ticket prices, and the demand for tickets is inelastic, what would be the likely effect on total revenue?",
+   "options": [
+    "Total revenue increases",
+    "Total revenue stays the same",
+    "Total revenue decreases",
+    "Total revenue first increases then decreases"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Total revenue increases"
+  },
+  {
+   "id": "CRO-05-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.3",
+   "stem": "During a recession, sales of which type of good are likely to increase because it has an income elasticity of demand less than zero?",
+   "options": [
+    "Inferior good",
+    "Normal good",
+    "Luxury good",
+    "Necessity good"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Inferior good"
+  },
+  {
+   "id": "CRO-05-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.4",
+   "stem": "Why might the demand for gasoline be more elastic in the long run compared to the short run?",
+   "options": [
+    "Consumers can switch to more fuel-efficient cars over the long run",
+    "Consumers adjust their driving habits only in the short run",
+    "Consumers cannot find substitutes for gasoline in the long run",
+    "The price of gasoline is more volatile in the short run"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Consumers can switch to more fuel-efficient cars over the long run"
+  },
+  {
+   "id": "CRO-05-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.5",
+   "stem": "If the price of coffee increases and as a result the quantity demanded of tea increases, what kind of relationship do coffee and tea have?",
+   "options": [
+    "Substitute goods",
+    "Complementary goods",
+    "Unrelated goods",
+    "Inferior goods"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Substitute goods"
+  },
+  {
+   "id": "CRO-05-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.6",
+   "stem": "Suppose new construction techniques allow for quicker and cheaper building of houses. How does this change the elasticity of supply in the housing market?",
+   "options": [
+    "Supply becomes more elastic",
+    "Supply becomes perfectly inelastic",
+    "Supply remains the same",
+    "Supply becomes less elastic"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Supply becomes more elastic"
+  },
+  {
+   "id": "CRO-05-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.7",
+   "stem": "Imagine that a new technology is developed that doubles the efficiency of wheat farming. How might this affect the revenue of wheat farmers?",
+   "options": [
+    "It increases the supply of wheat, leading to a decrease in wheat prices",
+    "It decreases the overall supply of wheat",
+    "It decreases the demand for wheat",
+    "It increases the demand for wheat"
+   ],
+   "answer": 0,
+   "why": "Correct answer: It increases the supply of wheat, leading to a decrease in wheat prices"
+  },
+  {
+   "id": "CRO-05-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.8",
+   "stem": "Why did OPEC have difficulty maintaining high oil prices in the long run?",
+   "options": [
+    "Both supply and demand for oil became more elastic in the long run",
+    "Demand for oil became less elastic in the long run",
+    "Supply of oil became less elastic in the long run",
+    "OPEC countries increased their oil production beyond agreed quotas"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Both supply and demand for oil became more elastic in the long run"
+  },
+  {
+   "id": "CRO-05-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO1",
+   "sec": "5.9",
+   "stem": "Why is the demand for vanilla ice cream more elastic than the demand for food in general?",
+   "options": [
+    "Vanilla ice cream has more close substitutes",
+    "Vanilla ice cream is a necessity",
+    "Food has more close substitutes",
+    "The price of vanilla ice cream fluctuates more than the price of food"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Vanilla ice cream has more close substitutes"
+  }
+ ]
+}

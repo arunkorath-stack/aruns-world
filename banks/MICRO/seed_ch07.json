@@ -1,0 +1,106 @@
+{
+ "subject": "MICRO",
+ "chapter": 7,
+ "title": "Consumers, Producers, and the Efficiency of Markets",
+ "clos": [
+  "CLO2"
+ ],
+ "questions": [
+  {
+   "id": "CRO-07-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.1",
+   "stem": "In an auction where Taylor buys an album for $80 but was willing to pay $100, what is Taylor's consumer surplus?",
+   "options": [
+    "$20",
+    "$80",
+    "$100",
+    "$180"
+   ],
+   "answer": 0,
+   "why": "Correct answer: $20"
+  },
+  {
+   "id": "CRO-07-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.2",
+   "stem": "If a painter named Andy is willing to paint a house for $500 but gets paid $600, what is Andy's producer surplus?",
+   "options": [
+    "$100",
+    "$500",
+    "$600",
+    "$1,100"
+   ],
+   "answer": 0,
+   "why": "Correct answer: $100"
+  },
+  {
+   "id": "CRO-07-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.3",
+   "stem": "What value on the demand curve represents the consumer surplus for a marginal buyer, the buyer who would leave the market first if the price were any higher?",
+   "options": [
+    "The height of the demand curve",
+    "The market price",
+    "The quantity demanded",
+    "The supply curve"
+   ],
+   "answer": 0,
+   "why": "Correct answer: The height of the demand curve"
+  },
+  {
+   "id": "CRO-07-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.4",
+   "stem": "When the price of a good falls, how does this typically affect consumer surplus?",
+   "options": [
+    "Consumer surplus increases",
+    "Consumer surplus decreases",
+    "Consumer surplus remains the same",
+    "Consumer surplus fluctuates randomly"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Consumer surplus increases"
+  },
+  {
+   "id": "CRO-07-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.5",
+   "stem": "How does an increase in the price of a good affect producer surplus?",
+   "options": [
+    "Producer surplus increases",
+    "Producer surplus decreases",
+    "Producer surplus remains the same",
+    "Producer surplus becomes zero"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Producer surplus increases"
+  },
+  {
+   "id": "CRO-07-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO2",
+   "sec": "7.6",
+   "stem": "How can economic tools like supply and demand analysis be used in real-world policy evaluation?",
+   "options": [
+    "To predict market reactions to policy changes",
+    "To ignore external factors",
+    "To determine exact outcomes with certainty",
+    "To limit market participation"
+   ],
+   "answer": 0,
+   "why": "Correct answer: To predict market reactions to policy changes"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "subject": "MICRO",
+ "chapter": 14,
+ "title": "Firms in Competitive Markets",
+ "clos": [
+  "CLO4"
+ ],
+ "questions": [
+  {
+   "id": "CRO-14-A01",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.1",
+   "stem": "In a competitive market, firms cannot be price givers because:",
+   "options": [
+    "They have a small market share compared to the total market.",
+    "They have unique products.",
+    "They collude with other firms to set prices.",
+    "They dominate the market and influence prices."
+   ],
+   "answer": 0,
+   "why": "Correct answer: They have a small market share compared to the total market."
+  },
+  {
+   "id": "CRO-14-A02",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.2",
+   "stem": "Why does marginal revenue equal the market price for a competitive firm?",
+   "options": [
+    "Because each additional unit sold contributes equally to total revenue.",
+    "Because the firm can set its own prices.",
+    "Because total revenue is constant regardless of units sold.",
+    "Because the firm produces a unique product."
+   ],
+   "answer": 0,
+   "why": "Correct answer: Because each additional unit sold contributes equally to total revenue."
+  },
+  {
+   "id": "CRO-14-A03",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.3",
+   "stem": "To maximize profit, at what point does a competitive firm produce?",
+   "options": [
+    "Where marginal cost equals marginal revenue",
+    "Where marginal revenue equals total revenue",
+    "Where average variable cost equals average total cost",
+    "Where total cost equals total revenue"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Where marginal cost equals marginal revenue"
+  },
+  {
+   "id": "CRO-14-A04",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.4",
+   "stem": "The firm's supply curve in a competitive market is:",
+   "options": [
+    "Its marginal cost curve above average variable cost",
+    "Its average total cost curve",
+    "Its demand curve",
+    "Its total cost curve"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Its marginal cost curve above average variable cost"
+  },
+  {
+   "id": "CRO-14-A05",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.5",
+   "stem": "In the short run, a competitive firm will shut down if:",
+   "options": [
+    "Price falls below average variable cost",
+    "Price falls below average total cost",
+    "Price falls below marginal cost",
+    "Price falls below fixed cost"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Price falls below average variable cost"
+  },
+  {
+   "id": "CRO-14-A06",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.6",
+   "stem": "In the long run, a competitive firm will exit the market if:",
+   "options": [
+    "Price falls below average total cost",
+    "Price falls below marginal cost",
+    "Price falls below average variable cost",
+    "Price falls below fixed cost"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Price falls below average total cost"
+  },
+  {
+   "id": "CRO-14-A07",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.7",
+   "stem": "In long-run equilibrium in a competitive market, the price equals:",
+   "options": [
+    "Minimum average total cost",
+    "Marginal revenue",
+    "Average variable cost",
+    "Maximum average total cost"
+   ],
+   "answer": 0,
+   "why": "Correct answer: Minimum average total cost"
+  },
+  {
+   "id": "CRO-14-A08",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.8",
+   "stem": "How do entry and exit of firms affect profits in the long run in a competitive market?",
+   "options": [
+    "Entry and exit drive profits to zero in the long run.",
+    "Entry and exit of firms lead to constant profits in the long run.",
+    "Entry and exit drive profits to maximum levels in the long run.",
+    "Entry and exit have no effect on long-run profits."
+   ],
+   "answer": 0,
+   "why": "Correct answer: Entry and exit drive profits to zero in the long run."
+  },
+  {
+   "id": "CRO-14-A09",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.9",
+   "stem": "In a competitive market, the long-run market supply curve is typically:",
+   "options": [
+    "More elastic than the short-run supply curve",
+    "Less elastic than the short-run supply curve",
+    "Equal in elasticity to the short-run supply curve",
+    "Inelastic in both short run and long run"
+   ],
+   "answer": 0,
+   "why": "Correct answer: More elastic than the short-run supply curve"
+  },
+  {
+   "id": "CRO-14-A10",
+   "quiz": 2,
+   "bloom": "Apply",
+   "clo": "CLO4",
+   "sec": "14.10",
+   "stem": "Consider a situation where there is an increase in demand for a product in a competitive market. How will the market typically react in the short run versus the long run?",
+   "options": [
+    "In the short run, only prices adjust; in the long run, firms enter or exit.",
+    "In the short run, only firm entry or exit; in the long run, prices adjust.",
+    "Both in the short run and long run, only prices adjust.",
+    "Both in the short run and long run, only firm entry and exit adjust."
+   ],
+   "answer": 0,
+   "why": "Correct answer: In the short run, only prices adjust; in the long run, firms enter or exit."
+  }
+ ]
+}
