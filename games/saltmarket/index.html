@@ -910,7 +910,12 @@ textarea:focus{outline:none;border-color:var(--ink)}
     if (s.busy > 0) this.bubble(s.px, s.py - 58, s.busyKind === 'fish' ? 'Fishing…' : 'Resting…');
     s.floaters.forEach(f => { ctx.globalAlpha = Math.min(1, f.t * 1.5); ctx.fillStyle = f.color; ctx.font = '700 18px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.text, f.x, f.y); ctx.globalAlpha = 1; });
     ctx.restore();
-    { ctx.save(); ctx.fillStyle='lime'; ctx.font='16px monospace'; ctx.fillText('cw='+this.cw.toFixed(1)+' ch='+this.ch.toFixed(1)+' scale='+this.scale.toFixed(3)+' ox='+this.ox.toFixed(1)+' oy='+this.oy.toFixed(1)+' t='+s.t.toFixed(3)+' day='+s.day+' dpr='+(Math.min(global.devicePixelRatio||1,2)), 10, 870); ctx.restore(); }
+    { ctx.save(); ctx.fillStyle='lime'; ctx.font='16px monospace';
+      let tdbg = 'toast=?';
+      try { const te = document.getElementById('toast'); if (te) { const tr = te.getBoundingClientRect(); const cs = getComputedStyle(te); tdbg = 'tw='+tr.width.toFixed(1)+' th='+tr.height.toFixed(1)+' tcls='+te.className+' cssH='+cs.height+' cssW='+cs.width+' disp='+cs.display+' pos='+cs.position+' len='+te.textContent.length; } } catch(e) { tdbg = 'err:'+e.message; }
+      ctx.fillText('cw='+this.cw.toFixed(1)+' ch='+this.ch.toFixed(1)+' scale='+this.scale.toFixed(3)+' ox='+this.ox.toFixed(1)+' oy='+this.oy.toFixed(1)+' t='+s.t.toFixed(3)+' day='+s.day+' dpr='+(Math.min(global.devicePixelRatio||1,2)), 10, 850);
+      ctx.fillText(tdbg, 10, 870);
+      ctx.restore(); }
     // night tint at the end of each day
     if (m.days && !this.attract) {
       const dayLen = m.duration / m.days, into = (s.t % dayLen) / dayLen;
