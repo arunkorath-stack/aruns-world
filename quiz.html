@@ -578,7 +578,9 @@ const GAMES=[
   {id:'bullwhip',subject:isPSC,tab:'📦 Supply Chain Game',title:'Supply Chain Game: the bullwhip effect',src:'games/bullwhip/',
    about:'Run one company in a chain of four — Retailer, Wholesaler, Distributor or Factory. Order stock every week, fight delays, and see how small changes in customer demand turn into huge swings up the chain. Play as often as you like; it does not count towards your marks.'},
   {id:'saltmarket',subject:isMICRO,tab:'🏝️ Saltmarket: island economy',title:'Saltmarket: the island economy',src:'games/saltmarket/#course',
-   about:'Three short levels on one island. Eat coconuts to learn diminishing marginal utility, choose between coconuts and fish to learn opportunity cost, and sell at a market whose price falls with every sale to learn the demand curve. Each level starts with its goal and a quick check. Scores stay on your own device.'}
+   about:'Three short levels on one island. Eat coconuts to learn diminishing marginal utility, choose between coconuts and fish to learn opportunity cost, and sell at a market whose price falls with every sale to learn the demand curve. Each level starts with its goal and a quick check. Scores stay on your own device.'},
+  {id:'cafequest',subject:isMICRO,tab:'☕ Kalba Café Quest',title:'Kalba Café Quest: model vs. mess',src:'games/cafequest/',
+   about:'Walk a fictional Kalba campus, run your own café and build (then rebuild) the economic model behind it, classifying positive vs normative claims along the way. Enter your team name and class code (ECOM151) to start. Scores and the academic-assessment review stay on your own device — use "Export team report" at the end and send the downloaded JSON file to your teacher, or have your teacher use the game\'s own "Import student JSON reports" screen to build a combined class leaderboard. It does not feed the Students & attempts tab in the teacher panel.'}
 ];
 let worldTab='chapters',curGame=null;
 function gamesFor(s){return GAMES.filter(g=>g.subject(s))}

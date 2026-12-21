@@ -19,6 +19,12 @@ Open-practice chapter quizzes for Dr Arun Korath's courses (MGMT160, MGMT363, MG
 - Add more games to a world in `quiz.html` → `GAMES` (each game names the subject it belongs to).
 - Class (multiplayer) version: the separate Bullwhip Lab app (Node.js, e.g. on Render). Put its address in `config.json` → `beerGameUrl` and a "Class game" note appears under the game.
 
+## Principles of Microeconomics world (with games)
+- Game-first world (`isMICRO`/`THEMES.micro`), lantern-lit night market skin, built from `MICRO_CHAPTERS` until the subject (code `MICRO`, or any title containing "Microeconomics") is added in the Sheet.
+- Games tab holds two single-player games, neither of which is graded or server-recorded — both are separate from the Students & attempts tab:
+  - **Saltmarket: island economy** (`games/saltmarket/`) — three levels (diminishing marginal utility, opportunity cost, the demand curve). Scores stay on the student's own device.
+  - **Kalba Café Quest: model vs. mess** (`games/cafequest/`) — campus/café sim that ends with an "Academic assessment" (positive vs normative classification review). Has its own self-contained, local-only class record: students use its **Export team report** button to download a JSON file of their team name, score and profit; the teacher opens the game's own **Import student JSON reports** screen (inside the same page, not `teacher.html`) and loads those files to build one combined leaderboard. There is no student-ID field and nothing here reaches the Google Sheet or `teacher.html`'s Students & attempts tab.
+
 ## One-time setup
 1. Create a Google Sheet → Extensions → Apps Script → paste `apps-script/Code.gs` → Run `setup()` once (authorise) → note the TEACHER_KEY in the log.
 2. Deploy → New deployment → Web app → Execute as **Me**, Who has access **Anyone** → copy the `/exec` URL into `config.json`.
